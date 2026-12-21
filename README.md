@@ -18,7 +18,7 @@
 | GitHub Project | <https://github.com/users/xuanht-3570/projects/1> — 136 item, field Status · Sprint · Story Point · Estimate · Spent time · Priority · Start/Due date · Phụ trách (giả định) |
 | Báo cáo HTML skill chấm SWP | [`swp-report/swp-report.html`](swp-report/swp-report.html) · bản xem trực tiếp: <https://xuanht-3570.github.io/ycl-coldchain-lab5-backlog/swp-report/swp-report.html> |
 
-**Đã kiểm tra truy cập không đăng nhập ngày 21/12/2026:** repo, Project và trang báo cáo HTML đều trả HTTP 200.
+**Đã mở thử bằng cửa sổ ẩn danh (không đăng nhập) ngày 21/12/2026:** repo, Project và trang báo cáo HTML đều xem được đầy đủ (HTTP 200).
 
 ## Cấu trúc repo
 
