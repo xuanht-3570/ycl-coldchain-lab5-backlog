@@ -17,6 +17,8 @@ FIELDS_Q = """query($p:ID!){node(id:$p){... on ProjectV2{fields(first:50){nodes{
   ... on ProjectV2SingleSelectField{id name dataType options{id name}}
   ... on ProjectV2IterationField{id name dataType configuration{iterations{id title} completedIterations{id title}}}}}}}}"""
 CREATE_F = "mutation($i:CreateProjectV2FieldInput!){createProjectV2Field(input:$i){projectV2Field{... on ProjectV2FieldCommon{id}}}}"
+UPDATE_OPTS = ("mutation($f:ID!,$o:[ProjectV2SingleSelectFieldOptionInput!]){updateProjectV2Field(input:"
+               "{fieldId:$f,singleSelectOptions:$o}){projectV2Field{... on ProjectV2SingleSelectField{id}}}}")
 ADD_ITEM = "mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}"
 SET_V = ("mutation($p:ID!,$i:ID!,$f:ID!,$v:ProjectV2FieldValue!){updateProjectV2ItemFieldValue("
          "input:{projectId:$p,itemId:$i,fieldId:$f,value:$v}){projectV2Item{id}}}")
@@ -43,18 +45,19 @@ def ensure_project(state):
 def ensure_fields(state, meta):
     read = lambda: {f["name"]: f for f in graphql(FIELDS_Q, p=state["id"])["node"]["fields"]["nodes"] if f}  # noqa: E731
     fields, pid = read(), state["id"]
-    if [o["name"] for o in fields["Status"]["options"]] != [n for n, _ in STATUS]:
-        graphql("mutation($f:ID!,$o:[ProjectV2SingleSelectFieldOptionInput!]){updateProjectV2Field(input:{fieldId:$f,singleSelectOptions:$o}){projectV2Field{... on ProjectV2SingleSelectField{id}}}}",
-                f=fields["Status"]["id"], o=options(STATUS))
     wanted = {F_SP: ("NUMBER", None), F_EST: ("NUMBER", None), F_SPENT: ("NUMBER", None),
               F_START: ("DATE", None), F_DUE: ("DATE", None), F_PRIO: ("SINGLE_SELECT", PRIORITY),
-              F_OWNER: ("SINGLE_SELECT", [(v, "PURPLE") for v in meta["owners"].values()])}
+              F_OWNER: ("SINGLE_SELECT", [(v, "PURPLE") for v in meta["owners"].values()]),
+              "Status": ("SINGLE_SELECT", STATUS)}
     for name, (dtype, opts) in wanted.items():
         if name not in fields:
             inp = {"projectId": pid, "dataType": dtype, "name": name}
             if opts:
                 inp["singleSelectOptions"] = options(opts)
             graphql(CREATE_F, i=inp)
+        elif opts and [o["name"] for o in fields[name]["options"]] != [n for n, _ in opts]:
+            # Option list changed in data (e.g. owners renamed): replace it; item values are re-set below.
+            graphql(UPDATE_OPTS, f=fields[name]["id"], o=options(opts))
     if F_SPRINT not in fields:
         its = [{"title": s["name"], "startDate": s["start"], "duration": s["days"]} for s in meta["sprints"]]
         graphql(CREATE_F, i={"projectId": pid, "dataType": "ITERATION", "name": F_SPRINT,
