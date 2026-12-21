@@ -10,7 +10,7 @@ Thiết kế nằm trong bản spec LAB-4 ngày 2026-12-21 (thư mục `Lab 4 - 
 | Engine kiểm giờ lái, công bố | Detail Design sheet `RouteCheck`, `RoutePublish` |
 | Engine = hàm TypeScript thuần, giới hạn đọc từ bản quy tắc có phiên bản | ADR-006 |
 | Bảng `route`, `route_version`, `route_stop`, `route_break`, `route_violation`, `driver_duty_day`, `unforeseen_event`, `driver_rule_version` | Database Design |
-| Giả định AS-L4-50..57, câu hỏi Q-L4-50..57 | `PREMISE.md` của LAB-4 §4 |
+| Giả định AS-L4-50..58, câu hỏi Q-L4-50..58 | `PREMISE.md` của LAB-4 §4 |
 
 ## API → issue
 

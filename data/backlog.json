@@ -96,7 +96,7 @@
     {"k": "E4-07-T2", "p": "E4-07", "task": true, "t": "Đo thời gian, báo cáo kết quả", "h": 14},
     {"k": "E4-08", "t": "E2E luồng MF-03", "spec": "MF-03", "s": 3, "c": 2, "o": "QA", "sp": 5, "st": "Todo", "lb": ["testing"], "ac": ["Phủ hạn, cửa sổ giao, đảo ngày, phân bổ một phần"]},
 
-    {"k": "E5-01", "t": "API-14/15 tạo & xem chuyến xuất từ danh sách đơn", "spec": "API-14, API-15, AS-L4-29", "s": 3, "c": 2, "o": "BE2", "sp": 5, "st": "Todo", "ac": ["Chỉ nhận đơn đã chốt phân bổ"]},
+    {"k": "E5-01", "t": "API-14/15 tạo & xem chuyến xuất từ danh sách đơn", "spec": "API-14, API-15, AS-L4-29, AS-L4-58", "s": 3, "c": 2, "o": "BE2", "sp": 5, "st": "Todo", "ac": ["Chỉ nhận đơn đã chốt phân bổ", "Tự gắn bản tuyến đã công bố cùng xe, cùng ngày; không có → cảnh báo ROUTE_NOT_LINKED, > 1 → 409 ROUTE_AMBIGUOUS (AS-L4-58)"]},
     {"k": "E5-02", "t": "API-16 + SC-029 kiểm pick/xếp xe từng dòng (lot, SL, vùng nhiệt lot và xe)", "spec": "API-16, SC-029, FT-029", "s": 3, "c": 3, "o": "BE2", "sp": 5, "st": "Todo", "ac": ["Sai lot/SL/vùng nhiệt → chặn dòng, ghi lý do", "Kiểm vùng nhiệt xe (bảng vehicle)"]},
     {"k": "E5-02-T1", "p": "E5-02", "task": true, "t": "API-16 kiểm lot, SL, vùng nhiệt lot và xe", "h": 21},
     {"k": "E5-02-T2", "p": "E5-02", "task": true, "t": "SC-029 màn hình kiểm từng dòng", "h": 14},
@@ -122,7 +122,7 @@
     {"k": "E6-06b-T1", "p": "E6-06b", "task": true, "t": "Client bản đồ + timeout", "h": 21},
     {"k": "E6-06b-T2", "p": "E6-06b", "task": true, "t": "Cache thời gian chạy + dùng cache khi timeout", "h": 21},
     {"k": "E6-06b-T3", "p": "E6-06b", "task": true, "t": "Cờ ước lượng quá 24h cấm công bố, test", "h": 14},
-    {"k": "E6-06c", "p": "E6-06", "t": "SC-031 màn hình lập tuyến: timeline lái/chờ/giao/nghỉ, đơn chưa gán", "spec": "SC-031", "s": 3, "c": 3, "o": "FE1", "sp": 7, "st": "Todo", "lb": ["driver-2024"], "ac": ["Timeline tô đỏ khoảng vi phạm từ route_violation"]},
+    {"k": "E6-06c", "p": "E6-06", "t": "SC-031 màn hình lập tuyến: timeline lái/chờ/giao/nghỉ, đơn chưa gán", "spec": "SC-031", "s": 3, "c": 3, "o": "FE1", "sp": 7, "st": "Todo", "lb": ["driver-2024"], "ac": ["Timeline tô đỏ khoảng vi phạm từ route_violation", "Thẻ 'Tuyến chờ kiểm/công bố' cho DSP ở SC-002 (API-01) mở SC-031 (AS-L4-11)"]},
     {"k": "E6-06c-T1", "p": "E6-06c", "task": true, "t": "Form gán đơn + danh sách đơn chưa gán", "h": 21},
     {"k": "E6-06c-T2", "p": "E6-06c", "task": true, "t": "Timeline lái/chờ/giao/nghỉ, tô khoảng vi phạm", "h": 14},
     {"k": "E6-07", "t": "Engine kiểm giờ ràng buộc tài xế (issue cha)", "spec": "FT-038, route_violation, driver_duty_day", "parent": true, "sp": 7, "o": "BE1"},
