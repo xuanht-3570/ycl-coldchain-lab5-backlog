@@ -106,16 +106,17 @@ def estimate_blocks(c, notes):
     return b
 
 
-def progress_blocks(c):
+def progress_blocks(c, notes):
     b = {}
     s1 = [it for it in c.stories if it["sp"] == 1]
     groups = [(st, [it for it in s1 if it["st"] == st]) for st in STATUS_ORDER]
     groups = [(st, its) for st, its in groups if its]
-    for lang, head in (("", ["Trạng thái", "Số story", "Tổng SWP", "Giờ ước lượng", "Giờ thực tế", "Issue"]),
-                       ("-ja", ["ステータス", "件数", "SWP合計", "見積（h）", "実績（h）", "Issue"])):
-        rows = [(st if not lang else STATUS_JA[st], len(its), c.swp(its), fmt(c.hours(its)), fmt(sum(c.spent(i) for i in its)),
-                 ", ".join(f"{c.link(i['k'])} {i['k']}" for i in its)) for st, its in groups]
-        rows.append(("**合計**" if lang else "**Tổng Sprint 1**", len(s1), c.swp(s1), fmt(c.hours(s1)),
+    sn = notes["sprint1_status_note"]  # status -> [VI note, JA note]
+    for li, lang, head in ((0, "", ["Trạng thái", "Số issue (story)", "Tổng SWP", "Ghi chú", "Giờ ước lượng", "Giờ thực tế", "Issue"]),
+                           (1, "-ja", ["ステータス", "件数", "SWP合計", "備考", "見積（h）", "実績（h）", "Issue"])):
+        rows = [(st if not lang else STATUS_JA[st], len(its), c.swp(its), sn.get(st, ["—", "—"])[li], fmt(c.hours(its)),
+                 fmt(sum(c.spent(i) for i in its)), ", ".join(f"{c.link(i['k'])} {i['k']}" for i in its)) for st, its in groups]
+        rows.append(("**合計**" if lang else "**Tổng Sprint 1**", len(s1), c.swp(s1), sn["Total"][li], fmt(c.hours(s1)),
                      fmt(sum(c.spent(i) for i in s1)), "—"))
         b[f"sprint1-status{lang}"] = table(head, rows)
     done = [it for it in s1 if it["st"] == "Done"]
@@ -136,7 +137,7 @@ def main():
     data, scores = load_backlog()
     c = Ctx(data, scores, load_map())
     notes = json.loads((DATA / "doc-notes.json").read_text(encoding="utf-8"))
-    blocks = {**backlog_blocks(c, notes), **estimate_blocks(c, notes), **progress_blocks(c)}
+    blocks = {**backlog_blocks(c, notes), **estimate_blocks(c, notes), **progress_blocks(c, notes)}
     for md in ROOT.glob("*.md"):
         text = md.read_text(encoding="utf-8")
         for name, body in blocks.items():

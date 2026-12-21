@@ -105,14 +105,14 @@ th{{background:#f6f8fa}}.chg td{{background:#fff8c5}}.kpi{{display:flex;gap:16px
 .kpi b{{display:block;font-size:22px}}small{{color:#59636e}}</style></head><body>
 <h1>Báo cáo chấm SWP — {esc(data['meta']['project'])}</h1>
 <p><small>Sinh bởi skill <code>swp-scoring</code> từ <code>data/backlog.json</code> + <code>data/swp-review.json</code>. Nguồn backlog: {esc(data['meta']['source'])}.</small></p>
-<div class="kpi"><div><b>{len(leaves)}</b>issue lá</div><div><b>{tot_s}</b>SWP skill chấm</div><div><b>{tot_f}</b>SWP sau review</div>
+<div class="kpi"><div><b>{len(leaves)}</b>story</div><div><b>{tot_s}</b>SWP skill chấm</div><div><b>{tot_f}</b>SWP sau review</div>
 <div><b>{tot_h:g}</b>giờ (× {data['meta']['hours_per_swp']})</div><div><b>{len(picked)}</b>issue mẫu</div><div><b>{len(split)}</b>cần tách (SWP 13)</div></div>
 <h2>1. Ma trận Scope × Complexity → SWP</h2><table><tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>{matrix_rows}</table>
 <h2>2. Issue mẫu cần người review</h2>
 <p><small>R1: SWP ≥ 8 · R2: ràng buộc đặc thù ({CONSTRAINT_LABEL}) và SWP ≥ 5 · R3: từ khóa khó nhưng Complexity ≤ C2 · R4: epic chưa có mẫu. Dòng vàng = người review đổi SWP.</small></p>
 <table><tr><th>Issue</th><th>Tiêu đề</th><th>Lý do chọn</th><th>Skill chấm</th><th>Người chốt</th><th>Lý do chốt</th></tr>{sample_rows}</table>
 <h2>3. Tổng theo epic</h2><table><tr><th>Epic</th><th>Số issue</th><th>SWP skill</th><th>SWP chốt</th><th>Giờ</th></tr>{epic_rows}</table>
-<h2>4. Toàn bộ issue lá</h2><table><tr><th>Issue</th><th>Tiêu đề</th><th>Scope</th><th>Complexity</th><th>SWP skill</th><th>SWP chốt</th><th>Giờ</th></tr>{all_rows}</table>
+<h2>4. Toàn bộ story</h2><table><tr><th>Issue</th><th>Tiêu đề</th><th>Scope</th><th>Complexity</th><th>SWP skill</th><th>SWP chốt</th><th>Giờ</th></tr>{all_rows}</table>
 </body></html>"""
 
 

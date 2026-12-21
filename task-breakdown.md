@@ -89,12 +89,12 @@ Tác động lên estimate: epic E6 chiếm **89 / 244 SWP (36%)** dù chỉ là
 | # | Spec | Chỗ hở / mâu thuẫn | Xử lý |
 |---|---|---|---|
 | 1 | `vehicle`, `driver` | Nằm trong nhóm "Chỉ thiết kế" nhưng FT-029 (Sprint 3) cần kiểm vùng nhiệt xe | Đã sửa thiết kế — PREMISE P-02 |
-| 2 | `driver_rule_version.break_min_minutes`, `break_split_min_minutes` | RFP không ghi thời gian nghỉ, không nói có được chia nhỏ không; LAB-4 giả định AS-L4-01, AS-L4-52 chưa được khách xác nhận | Estimate theo P-A2 (= giả định LAB-4) + issue làm rõ E6-03 |
-| 3 | FR-SCH-02 "TB 9h/ngày (2 ngày)" | Cửa sổ 2 ngày LAB-4 giả định AS-L4-53, chưa xác nhận | Estimate theo P-A3 + E6-03 |
-| 4 | Giới hạn năm 3.300h / 960h | Mốc đầu năm LAB-4 giả định AS-L4-54 (01/04), chưa xác nhận | Estimate theo P-A4 |
-| 5 | `driver_duty_day` basis ACTUAL | Không có nguồn giờ thực tế (app tài xế ngoài phạm vi, LAB-4 AS-L4-55) | Chỉ làm PLAN (P-A5); ACTUAL chưa thành issue |
-| 6 | IF-MAP-01 | Chưa chọn nhà cung cấp bản đồ, quota (AS-11); nghĩa của "estimate quá 24h" LAB-4 giả định AS-L4-51 | Tạo issue làm rõ E6-04 |
-| 7 | FR-SCH-02 so với quy định 2024 bản đầy đủ | Quy định có thêm điều kiện (vd ngày ràng buộc trên 14h chỉ vài lần/tuần, ngoại lệ tháng theo thỏa ước lao động) mà RFP không nêu; LAB-4 AS-L4-57 không kiểm các điều kiện này | Để mở: giả định không được thêm giới hạn RFP không ghi; đưa vào câu hỏi E6-03 và việc kiểm nguồn E6-05 |
-| 8 | BR-TRACE-01 vs FR-REC-05 | 2 quy tắc chồng nhau khi thiếu trường truy xuất (Q-L4-04) | Tạo issue làm rõ E2-05; tạm giữ hướng P-D5 |
-| 9 | SC-026 / API-11 | Chốt phân bổ một phần, dữ liệu lịch sử thiếu hạn (Q-L4-13, Q-L4-26) | Tạo issue làm rõ E4-06 |
-| 10 | ADR-005 / FT-055 | OIDC + MFA cho production chưa có IdP | Tạo issue làm rõ E1-02; hướng P-D2 |
+| 2 | `driver_rule_version.break_min_minutes`, `break_split_min_minutes` | RFP không ghi thời gian nghỉ, không nói có được chia nhỏ không; LAB-4 giả định AS-L4-01, AS-L4-52 chưa được khách xác nhận | Tạo issue làm rõ #60 (chờ trả lời, estimate theo PREMISE P-A2) |
+| 3 | FR-SCH-02 "TB 9h/ngày (2 ngày)" | Cửa sổ 2 ngày LAB-4 giả định AS-L4-53, chưa xác nhận | Tạo issue làm rõ #60 (chờ trả lời, estimate theo PREMISE P-A3) |
+| 4 | Giới hạn năm 3.300h / 960h | Mốc đầu năm LAB-4 giả định AS-L4-54 (01/04), chưa xác nhận | Giả định — PREMISE P-A4 |
+| 5 | `driver_duty_day` basis ACTUAL | Không có nguồn giờ thực tế (app tài xế ngoài phạm vi, LAB-4 AS-L4-55) | Giả định — PREMISE P-A5: chỉ làm PLAN, ACTUAL chưa thành issue |
+| 6 | IF-MAP-01 | Chưa chọn nhà cung cấp bản đồ, quota (AS-11); nghĩa của "estimate quá 24h" LAB-4 giả định AS-L4-51 | Tạo issue làm rõ #61 |
+| 7 | FR-SCH-02 so với quy định 2024 bản đầy đủ | Quy định có thêm điều kiện (vd ngày ràng buộc trên 14h chỉ vài lần/tuần, ngoại lệ tháng theo thỏa ước lao động) mà RFP không nêu; LAB-4 AS-L4-57 không kiểm các điều kiện này | Để mở: giả định không được thêm giới hạn RFP không ghi; hỏi trong #60, kiểm nguồn ở #62 |
+| 8 | BR-TRACE-01 vs FR-REC-05 | 2 quy tắc chồng nhau khi thiếu trường truy xuất (Q-L4-04) | Tạo issue làm rõ #32 (tạm giữ hướng PREMISE P-D5) |
+| 9 | SC-026 / API-11 | Chốt phân bổ một phần, dữ liệu lịch sử thiếu hạn (Q-L4-13, Q-L4-26) | Tạo issue làm rõ #49 |
+| 10 | ADR-005 / FT-055 | OIDC + MFA cho production chưa có IdP | Tạo issue làm rõ #19 (tạm giữ hướng PREMISE P-D2) |

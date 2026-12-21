@@ -12,13 +12,13 @@
 ## 1. ステータス
 
 <!-- AUTO:sprint1-status-ja -->
-| ステータス | 件数 | SWP合計 | 見積（h） | 実績（h） | Issue |
-|---|---|---|---|---|---|
-| 完了 | 12 | 30 | 210 | 227 | [#9](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/9) E0-01, [#10](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/10) E0-02, [#11](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/11) E0-03, [#12](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/12) E0-04, [#13](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/13) E0-05, [#15](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/15) E0-07, [#16](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/16) E0-08, [#18](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/18) E1-01, [#20](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/20) E1-03, [#22](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/22) E2-01, [#23](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/23) E2-02, [#62](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/62) E6-05 |
-| レビュー中 | 1 | 5 | 35 | 36 | [#14](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/14) E0-06 |
-| 対応中 | 3 | 6 | 42 | 25 | [#21](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/21) E1-04, [#24](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/24) E2-03, [#61](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/61) E6-04 |
-| ブロック（お客様回答待ち） | 2 | 2 | 14 | 5 | [#19](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/19) E1-02, [#60](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/60) E6-03 |
-| **合計** | 18 | 43 | 301 | 293 | — |
+| ステータス | 件数 | SWP合計 | 備考 | 見積（h） | 実績（h） | Issue |
+|---|---|---|---|---|---|---|
+| 完了 | 12 | 30 | 期中追加の E6-05 を含む。実績は見積比 8% 超過 | 210 | 227 | [#9](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/9) E0-01, [#10](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/10) E0-02, [#11](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/11) E0-03, [#12](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/12) E0-04, [#13](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/13) E0-05, [#15](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/15) E0-07, [#16](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/16) E0-08, [#18](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/18) E1-01, [#20](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/20) E1-03, [#22](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/22) E2-01, [#23](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/23) E2-02, [#62](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/62) E6-05 |
+| レビュー中 | 1 | 5 | 権限マトリクスに沿った追加テストを対応中 | 35 | 36 | [#14](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/14) E0-06 |
+| 対応中 | 3 | 6 | Sprint 2 へ持ち越し。E6-04 は地図サービス比較中 | 42 | 25 | [#21](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/21) E1-04, [#24](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/24) E2-03, [#61](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/61) E6-04 |
+| ブロック（お客様回答待ち） | 2 | 2 | お客様ご回答待ち（R1、R3） | 14 | 5 | [#19](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/19) E1-02, [#60](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/60) E6-03 |
+| **合計** | 18 | 43 | 13 SWP を Sprint 2 へ持ち越し | 301 | 293 | — |
 <!-- /AUTO:sprint1-status-ja -->
 
 ### 見積と実績

@@ -48,5 +48,27 @@
     "E4": "E4-04a SWP 8 (đồng thời); E4-09 test hiệu năng",
     "E5": "Phụ thuộc bảng vehicle (E0-02); E5-07 E2E xuyên luồng MF-01 → MF-04",
     "E6": "Ràng buộc giờ lái 2024; đường găng tới Sprint 10"
+  },
+  "sprint1_status_note": {
+    "Done": [
+      "Gồm E6-05 thêm giữa sprint (09/12); giờ thực tế vượt ước lượng 8%",
+      "期中追加の E6-05 を含む。実績は見積比 8% 超過"
+    ],
+    "In Review": [
+      "Review yêu cầu bổ sung test theo ma trận quyền",
+      "権限マトリクスに沿った追加テストを対応中"
+    ],
+    "In Progress": [
+      "Mang sang Sprint 2; E6-04 đang so sánh nhà cung cấp bản đồ",
+      "Sprint 2 へ持ち越し。E6-04 は地図サービス比較中"
+    ],
+    "Blocked": [
+      "Chờ khách trả lời (R1, R3)",
+      "お客様ご回答待ち（R1、R3）"
+    ],
+    "Total": [
+      "13 SWP mang sang Sprint 2",
+      "13 SWP を Sprint 2 へ持ち越し"
+    ]
   }
 }

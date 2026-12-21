@@ -4,11 +4,11 @@
 
 ## Tổng quan
 
-- **Nguồn:** break từ bản spec LAB-4 (phát hành 2026-11-30; bổ sung MF-05 lập tuyến & giờ lái ngày 2026-12-21) (16 màn hình, 26 API, 24 FT, DB Design 42 bảng, Detail Design 6 luồng MF-00..05 — MF-05 là lập tuyến & giờ lái 2024). Sprint 1 giả lập (07–18/12/2026) chỉ gồm epic E0–E2, không phụ thuộc phần MF-05 bổ sung sau.
+- **Nguồn:** break từ spec LAB-4 bản ngày 2026-12-21 (phát hành 2026-11-30, bổ sung MF-05 lập tuyến & giờ lái 2024 ngày 2026-12-21). Spec gồm 16 màn hình, 26 API, 24 FT, DB Design 42 bảng, Detail Design 6 luồng MF-00..05.
 - **PREMISE.md có thay đổi:** chuyển bảng `vehicle`/`driver` sang migration master (P-02), 5 giả định (P-A2..P-A5 = giả định LAB-4 mà estimate dựa vào), 4 hướng chốt.
 - **Backlog:** 7 epic · 5 issue cha · 71 story (có SWP) · 53 task con (≤ 21h) = 136 issue · **244 SWP ≈ 1.708 giờ**. Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
 - **Theo chuẩn Sun\*:** Epic → Story (SWP) → Task (≤ 21h, 1 assignee); field Project theo checklist A1–A8; nhãn phase + tracker — chi tiết ở [`task-breakdown.md`](task-breakdown.md) mục 1.
-- **Sprint giả lập đã chạy:** `Sprint 1` (07/12 – 18/12/2026) — xong 30/43 SWP, báo cáo ở [`progress-report.md`](progress-report.md). Sprint 2–10 đã xếp lịch, trạng thái Todo.
+- **Sprint giả lập đã chạy:** `Sprint 1` (07/12 – 18/12/2026), gồm E0–E2 và 3 issue làm rõ của E6 (#60, #61, #62). Lịch và trạng thái là giả lập, dựng ngày 21/12 trên spec bản trên. Xong 30/43 SWP, báo cáo ở [`progress-report.md`](progress-report.md). Sprint 2–10 đã xếp lịch, trạng thái Todo.
 
 ## Link
 
@@ -18,7 +18,7 @@
 | GitHub Project | <https://github.com/users/xuanht-3570/projects/1> — 136 item, field Status · Sprint · Story Point · Estimate · Spent time · Priority · Start/Due date · Phụ trách (giả định) |
 | Báo cáo HTML skill chấm SWP | [`swp-report/swp-report.html`](swp-report/swp-report.html) · bản xem trực tiếp: <https://xuanht-3570.github.io/ycl-coldchain-lab5-backlog/swp-report/swp-report.html> |
 
-**Kiểm tra mở không cần đăng nhập (21/12/2026):** gọi repo, Project và trang báo cáo HTML không kèm đăng nhập → cả 3 trả HTTP 200 với đúng nội dung.
+**Đã kiểm tra truy cập không đăng nhập ngày 21/12/2026:** repo, Project và trang báo cáo HTML đều trả HTTP 200.
 
 ## Cấu trúc repo
 

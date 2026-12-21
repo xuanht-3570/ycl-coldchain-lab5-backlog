@@ -15,7 +15,7 @@ P-A1 là giả định riêng của backlog. P-A2..P-A5 là giả định LAB-4 
 
 | ID | Giả định | Chỗ spec/RFP để ngỏ | Ảnh hưởng tới issue/estimate |
 |---|---|---|---|
-| P-A1 | Đội giả định: 1 PL, 1 BrSE, 2 BE, 2 FE, 1 QA; sprint 2 tuần; mỗi người 9 SWP/sprint, Sprint 2 (nghỉ Tết) 6 SWP | LAB-1 lập resource plan theo tháng, không theo sprint | Xếp 10 sprint, kết thúc 23/04/2027 |
+| P-A1 | Đội giả định: 1 PL, 1 BrSE, 2 BE, 2 FE, 1 QA; sprint 2 tuần; mỗi người 9 SWP/sprint, Sprint 2 (nghỉ cuối năm) 6 SWP | LAB-1 lập resource plan theo tháng, không theo sprint | Xếp 10 sprint, kết thúc 23/04/2027 |
 | P-A2 | = LAB-4 AS-L4-01 + AS-L4-52: sau tối đa 4h lái liên tục phải nghỉ đủ 30 phút; được chia nhiều lần, mỗi lần ≥ 10 phút | `break_min_minutes`, `break_split_min_minutes` — RFP không ghi (Q-L4-01, Q-L4-52) | E6-07d nâng 5 → 8 SWP; E6-08 |
 | P-A3 | = LAB-4 AS-L4-53: lái TB 2 ngày tính (hôm trước + hôm nay) và (hôm nay + hôm sau); vi phạm khi **cả hai** > 9h | RFP chỉ ghi "9h/ngày (2 ngày)" (Q-L4-53) | E6-07e 8 SWP |
 | P-A4 | = LAB-4 AS-L4-54: năm để tính 3.300h và 960h bắt đầu 01/04 (năm tài chính) | RFP không ghi mốc năm (Q-L4-54) | E6-07f |

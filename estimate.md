@@ -37,7 +37,7 @@ Các issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma 
 - **Cách chọn:** quy ước đổi SWP ra giờ, không ước giờ trực tiếp từng issue.
 - **Quy tắc:** `giờ = SWP đã review × 7`. 1 SWP = 0,5 ngày công code × (1 + FixBug 0,3 + UT 0,7) = 1 ngày công = 7h — đúng hệ số và giờ/ngày của template estimate Sun* mà LAB-1 dùng.
 - **Vì sao:** (1) Giờ suy từ point nên không có 2 con số mâu thuẫn trên cùng issue; review chỉ cần sửa 1 chỗ. (2) Cùng hệ số với LAB-1 nên so sánh được ở mục 4. (3) Lần đầu dùng 4,5h/SWP (chỉ tính code) thì tổng chỉ bằng 37% LAB-1 — đã bỏ vì thiếu UT và sửa lỗi (xem AI-report).
-- **Áp dụng nhất quán:** hệ số khai ở 1 chỗ (`data/backlog.json › meta.hours_per_swp`); script skill tính giờ cho mọi issue lá; script đẩy lên Project ghi field `Giờ ước lượng` từ kết quả đó. Issue làm rõ (BrSE) cũng theo quy tắc này (1 SWP = 7h: soạn câu hỏi, theo dõi, cập nhật spec).
+- **Áp dụng nhất quán:** hệ số khai ở 1 chỗ (`data/backlog.json › meta.hours_per_swp`); script skill tính giờ cho mọi story; script đẩy lên Project ghi field `Estimate (h)` từ kết quả đó. Issue làm rõ (BrSE) cũng theo quy tắc này (1 SWP = 7h: soạn câu hỏi, theo dõi, cập nhật spec).
 - **Chia xuống task:** story > 3 SWP chia task ≤ 21h (3 ngày công, chuẩn WBS Sun\*), tổng giờ task = giờ story (skill kiểm). Field `Estimate (h)` trên Project ghi ở task, hoặc ở story nếu story ≤ 3 SWP — không đếm trùng.
 - **Giờ chưa tính:** hệ số **Buffer 0,3** và **Management 0,2** của template Sun\* (sheet Appendix), PM, họp, BrSE dịch spec, hạ tầng, test hệ thống cả dự án — LAB-1 tính ở sheet riêng (07_Spec・PM・Non-dev, 03_Infrastructure, 06_QA). Muốn ra giá gửi khách thì phải cộng các phần này.
 
@@ -76,7 +76,7 @@ Kế hoạch sprint (capacity theo PREMISE P-A1, có xét phụ thuộc trong [`
 ## 4. So với estimate LAB-1
 
 LAB-1 (giờ) = (BE + FE Implement MD) × 2 + Design MD, × 7h — lấy từ sheet 01_Server của file LAB-1 (số đã chép ở [`data/lab1-effort.json`](data/lab1-effort.json)).
-LAB-5 (giờ, dev) = issue lá của epic **trừ** việc QA (`test`) và làm rõ (`clarification`), để cùng phạm vi với 01_Server.
+LAB-5 (giờ, dev) = story của epic **trừ** việc QA (`test`) và làm rõ (`clarification`), để cùng phạm vi với 01_Server.
 
 <!-- AUTO:lab1-compare -->
 | Phần (epic, FT LAB-1) | LAB-1 (giờ) | LAB-5 (giờ, dev) | Chênh | Vì sao |
