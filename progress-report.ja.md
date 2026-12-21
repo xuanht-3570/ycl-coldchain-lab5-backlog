@@ -1,7 +1,7 @@
 # 進捗報告書 — YCL ColdChain
 
 **対象イテレーション:** `Sprint 1` · **期間（模擬）:** 2026/12/07 – 2026/12/18（稼働 10 日） · 報告日: 2026/12/18
-数値は GitHub Project の `Status`・`Sprint`・`Story Point`・`Estimate (h)`・`Spent time (h)` フィールドより集計しています。本スプリントは演習用の模擬データです。
+数値は [GitHub Project](https://github.com/users/xuanht-3570/projects/1) の `Status`・`Sprint`・`Story Point`・`Estimate (h)`・`Spent time (h)` フィールドより集計しています。本スプリントは演習用の模擬データです。
 
 ## 概要
 

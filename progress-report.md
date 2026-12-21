@@ -1,7 +1,7 @@
 # Báo cáo tiến độ — YCL ColdChain
 
 **Iteration trên Project:** `Sprint 1` · **Thời gian (giả lập):** 07/12/2026 – 18/12/2026 (10 ngày làm việc) · Ngày báo cáo: 18/12/2026
-Số liệu lấy từ field `Status`, `Sprint`, `SWP (đã review)` trên [GitHub Project](https://github.com/users/xuanht-3570/projects) — lọc `Sprint = Sprint 1`. Đây là sprint giả lập: ngày xong trong [`data/backlog.json`](data/backlog.json) là dữ liệu giả lập.
+Số liệu lấy từ field `Status`, `Sprint`, `Story Point`, `Estimate (h)`, `Spent time (h)` trên [GitHub Project](https://github.com/users/xuanht-3570/projects/1) — lọc `Sprint = Sprint 1`. Đây là sprint giả lập: ngày xong trong [`data/backlog.json`](data/backlog.json) là dữ liệu giả lập.
 
 **Tóm tắt:** cam kết 42 SWP, thêm 1 SWP giữa sprint, **xong 30 SWP (70%)**. 13 SWP chuyển sang Sprint 2, trong đó 2 SWP đang chờ khách trả lời. Mốc gần nhất (MF-01 xong cuối Sprint 3, 15/01/2027) vẫn giữ được; mốc lập tuyến & giờ lái (23/04/2027) có rủi ro, cần khách trả lời câu hỏi Q-L4-01 trước 08/01/2027.
 

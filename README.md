@@ -15,10 +15,10 @@
 | | |
 |---|---|
 | Repo | <https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog> |
-| GitHub Project | PROJECT_URL |
+| GitHub Project | <https://github.com/users/xuanht-3570/projects/1> — 136 item, field Status · Sprint · Story Point · Estimate · Spent time · Priority · Start/Due date · Phụ trách (giả định) |
 | Báo cáo HTML skill chấm SWP | [`swp-report/swp-report.html`](swp-report/swp-report.html) · bản xem trực tiếp: <https://xuanht-3570.github.io/ycl-coldchain-lab5-backlog/swp-report/swp-report.html> |
 
-INCOGNITO_CHECK
+**Kiểm tra mở không cần đăng nhập (21/12/2026):** gọi repo, Project và trang báo cáo HTML không kèm đăng nhập → cả 3 trả HTTP 200 với đúng nội dung.
 
 ## Cấu trúc repo
 
