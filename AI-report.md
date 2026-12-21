@@ -6,7 +6,7 @@ Công cụ: Claude Code (agent chạy trong VS Code) có quyền đọc file, ch
 
 | Việc | Skill / công cụ | Prompt / cách giao việc |
 |---|---|---|
-| Đọc đầu vào | Agent đọc thẳng module dữ liệu sinh ra bộ xlsx LAB-4 (`lab4_data_*.py`: 19 FT, 19 API, 42 bảng) + PREMISE LAB-4 + mục D5 của RFP | "Lưu đề LAB-5, đọc bộ LAB-4 rồi break" — agent tự chọn đọc dữ liệu nguồn thay vì mở xlsx (ít token, không sót ô) |
+| Đọc đầu vào | Agent đọc thẳng module dữ liệu sinh ra bộ xlsx LAB-4 (`lab4_data_*.py`: lúc đó 19 FT, 19 API, 42 bảng; sau khi LAB-4 bổ sung MF-05 ngày 21/12 là 24 FT, 26 API) + PREMISE LAB-4 + mục D5 của RFP | "Lưu đề LAB-5, đọc bộ LAB-4 rồi break" — agent tự chọn đọc dữ liệu nguồn thay vì mở xlsx (ít token, không sót ô) |
 | Chốt phạm vi | — | Agent hỏi 4 câu có phương án + đề xuất: skill SWP (tự viết), phạm vi (4 luồng + giờ lái), repo (public mới), mã học viên |
 | Break task | Agent viết `data/backlog.json` | Quy tắc đưa vào prompt/làm việc: cắt theo spec LAB-4 (1 API / 1 màn hình / 1 quy tắc có test biên riêng), mỗi issue ≤ 8 SWP, có mã spec và tiêu chí xong; ràng buộc giờ lái **tách theo từng quy tắc của `driver_rule_version`**, không gộp |
 | Chấm SWP | Skill tự viết [`skills/swp-scoring`](skills/swp-scoring/SKILL.md) | AI chỉ chọn Scope (S1–S4) và Complexity (C1–C4) cho từng issue; script tra ma trận ra SWP, chọn mẫu theo R1–R4, xuất HTML. Người review chỉ xem 17 mẫu thay vì 71 story |

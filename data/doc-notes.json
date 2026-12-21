@@ -3,7 +3,7 @@
     "E0": "Read model đầy đủ cho kho sự kiện, IaC, giám sát, backup (LAB-1 sheet 03_Infrastructure): LAB-4 không có detail design, tính riêng ở phần hạ tầng",
     "E1": "OIDC + MFA cho production: chưa có IdP của khách nên chưa estimate, chờ E1-02 (PREMISE P-D2)",
     "E2": "SC-016 duyệt vùng nhiệt tạm: LAB-4 hoãn (PREMISE LAB-4 §3), chưa có bảng",
-    "E3": "Di chuyển vị trí, kiểm kê (FT-015..018): ngoài 4 luồng chính của LAB-4",
+    "E3": "Di chuyển vị trí, kiểm kê (FT-015..018): ngoài luồng chính MF-00..05 của LAB-4",
     "E4": "—",
     "E5": "POD, app tài xế, khiếu nại (SC-034..038): LAB-4 hoãn tới khi chốt thiết bị tài xế",
     "E6": "Tối ưu tuyến tự động (AS-12, P-D1); giờ lái thực tế ACTUAL (P-A5)"

@@ -2,7 +2,7 @@
   "meta": {
     "project": "YCL ColdChain",
     "product": "B",
-    "source": "LAB-4 specs (07/12/2026)",
+    "source": "LAB-4 specs (2026-12-21)",
     "hours_per_swp": 7,
     "owners": {
       "PL": "PL", "BrSE": "BrSE", "BE1": "BE1", "BE2": "BE2",
@@ -28,7 +28,7 @@
     {"k": "E3", "t": "MF-02 Tồn kho & trạng thái lot", "spec": "SC-019, SC-020, API-06..08, FT-019, FT-020, DD lot-status", "lab1": ["FT-019", "FT-020"], "note": ""},
     {"k": "E4", "t": "MF-03 Đơn hàng & phân bổ", "spec": "SC-024..026, API-09..13, FT-021..023, FT-025..027, ADR-004, DD allocation", "lab1": ["FT-021", "FT-022", "FT-023", "FT-025", "FT-026", "FT-027"], "note": ""},
     {"k": "E5", "t": "MF-04 Xuất hàng & lịch sử giao", "spec": "SC-027, SC-029, SC-030, API-14..19, FT-024, FT-029, FT-030, DD dispatch", "lab1": ["FT-024", "FT-029", "FT-030"], "note": ""},
-    {"k": "E6", "t": "Lập tuyến & giới hạn giờ lái xe tải 2024", "spec": "PREMISE P-01 (thêm), DB Design nhóm route + driver_rule_version, FT-037..041", "lab1": ["FT-037", "FT-038", "FT-039", "FT-040", "FT-041"], "note": "Ràng buộc đặc thù Product B: giới hạn giờ lái xe tải từ 04/2024"}
+    {"k": "E6", "t": "Lập tuyến & giới hạn giờ lái xe tải 2024", "spec": "SC-031..033, API-20..26, FT-037..041, DD route-check, DD route-publish, ADR-006, DB Design nhóm route + driver_rule_version", "lab1": ["FT-037", "FT-038", "FT-039", "FT-040", "FT-041"], "note": "Ràng buộc đặc thù Product B: giới hạn giờ lái xe tải từ 04/2024"}
   ],
   "items": [
     {"k": "E0-01", "t": "Khởi tạo repo Next.js + Supabase, CI (lint, typecheck, test) và môi trường dev/stg", "spec": "ADR-001", "s": 4, "c": 1, "o": "BE1", "sp": 1, "st": "Done", "spent": 18, "done": "2026-12-08", "ac": ["PR mới chạy CI xanh mới merge được", "Có 2 môi trường dev, stg tách biến môi trường"]},
@@ -122,7 +122,7 @@
     {"k": "E6-06b-T1", "p": "E6-06b", "task": true, "t": "Client bản đồ + timeout", "h": 21},
     {"k": "E6-06b-T2", "p": "E6-06b", "task": true, "t": "Cache thời gian chạy + dùng cache khi timeout", "h": 21},
     {"k": "E6-06b-T3", "p": "E6-06b", "task": true, "t": "Cờ ước lượng quá 24h cấm công bố, test", "h": 14},
-    {"k": "E6-06c", "p": "E6-06", "t": "SC-031 màn hình lập tuyến: timeline lái/chờ/giao/nghỉ, đơn chưa gán", "spec": "SC-031, P-01", "s": 3, "c": 3, "o": "FE1", "sp": 7, "st": "Todo", "lb": ["driver-2024"], "ac": ["Timeline tô đỏ khoảng vi phạm từ route_violation"]},
+    {"k": "E6-06c", "p": "E6-06", "t": "SC-031 màn hình lập tuyến: timeline lái/chờ/giao/nghỉ, đơn chưa gán", "spec": "SC-031", "s": 3, "c": 3, "o": "FE1", "sp": 7, "st": "Todo", "lb": ["driver-2024"], "ac": ["Timeline tô đỏ khoảng vi phạm từ route_violation"]},
     {"k": "E6-06c-T1", "p": "E6-06c", "task": true, "t": "Form gán đơn + danh sách đơn chưa gán", "h": 21},
     {"k": "E6-06c-T2", "p": "E6-06c", "task": true, "t": "Timeline lái/chờ/giao/nghỉ, tô khoảng vi phạm", "h": 14},
     {"k": "E6-07", "t": "Engine kiểm giờ ràng buộc tài xế (issue cha)", "spec": "FT-038, route_violation, driver_duty_day", "parent": true, "sp": 7, "o": "BE1"},
