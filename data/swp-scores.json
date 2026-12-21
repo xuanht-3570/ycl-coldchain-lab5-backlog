@@ -1,0 +1,418 @@
+{
+ "samples": {
+  "E4-04a": [
+   "R1"
+  ],
+  "E6-06a": [
+   "R2"
+  ],
+  "E6-06b": [
+   "R1",
+   "R2"
+  ],
+  "E6-06c": [
+   "R2"
+  ],
+  "E6-07c": [
+   "R2"
+  ],
+  "E6-07d": [
+   "R2"
+  ],
+  "E6-07e": [
+   "R1",
+   "R2"
+  ],
+  "E6-07f": [
+   "R2"
+  ],
+  "E6-07h": [
+   "R1",
+   "R2"
+  ],
+  "E6-08": [
+   "R2"
+  ],
+  "E6-09a": [
+   "R2"
+  ],
+  "E6-11": [
+   "R2"
+  ],
+  "E0-04": [
+   "R4"
+  ],
+  "E1-01": [
+   "R4"
+  ],
+  "E2-04a": [
+   "R4"
+  ],
+  "E3-04": [
+   "R4"
+  ],
+  "E5-02": [
+   "R4"
+  ],
+  "E7-01": [
+   "R4"
+  ]
+ },
+ "scores": {
+  "E0-01": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-02": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-03": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-04": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E0-05": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-06": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E0-07": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-08": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E0-09": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E1-01": {
+   "skill": 3,
+   "final": 2,
+   "hours": 14
+  },
+  "E1-02": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E1-03": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E1-04": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E2-01": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E2-02": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E2-03": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-04a": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E2-04b": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-04c": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-04d": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E2-04e": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-04f": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-05": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E2-06": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E3-01": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E3-02": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E3-03": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E3-04": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E3-05": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E4-01": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E4-02": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E4-03": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E4-04a": {
+   "skill": 8,
+   "final": 8,
+   "hours": 56
+  },
+  "E4-04b": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E4-04c": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E4-04d": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E4-04e": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E4-05": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E4-06": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E4-07": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E4-08": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E5-01": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E5-02": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E5-03": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E5-04": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E5-05": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E5-06": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-01": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-02": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-03": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E6-04": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E6-05": {
+   "skill": 1,
+   "final": 1,
+   "hours": 7
+  },
+  "E6-06a": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-06b": {
+   "skill": 8,
+   "final": 8,
+   "hours": 56
+  },
+  "E6-06c": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-07a": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07b": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07c": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-07d": {
+   "skill": 5,
+   "final": 8,
+   "hours": 56
+  },
+  "E6-07e": {
+   "skill": 8,
+   "final": 8,
+   "hours": 56
+  },
+  "E6-07f": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-07g": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E6-07h": {
+   "skill": 8,
+   "final": 8,
+   "hours": 56
+  },
+  "E6-08": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-09a": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E6-09b": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E6-10": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-11": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E7-01": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E7-02": {
+   "skill": 5,
+   "final": 5,
+   "hours": 35
+  },
+  "E7-03": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  }
+ }
+}

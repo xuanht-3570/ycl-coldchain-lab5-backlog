@@ -1,0 +1,159 @@
+{
+ "_note": "LAB-1 Effort Estimation 20261130, sheet 01_Server: Implement MD (BE, FE) + Design MD. Giờ dev = ((BE+FE) x (1 + FixBug 0,3 + UT 0,7) + Design) x 7h/MD",
+ "CM-01": {
+  "be_md": 25,
+  "fe_md": 0,
+  "design_md": 0,
+  "dev_hours": 350
+ },
+ "CM-02": {
+  "be_md": 0,
+  "fe_md": 8,
+  "design_md": 5,
+  "dev_hours": 147
+ },
+ "FT-055": {
+  "be_md": 3,
+  "fe_md": 1.5,
+  "design_md": 0.5,
+  "dev_hours": 66.5
+ },
+ "FT-061": {
+  "be_md": 2,
+  "fe_md": 4,
+  "design_md": 1.5,
+  "dev_hours": 94.5
+ },
+ "FT-010": {
+  "be_md": 4,
+  "fe_md": 3,
+  "design_md": 1,
+  "dev_hours": 105
+ },
+ "FT-011": {
+  "be_md": 6,
+  "fe_md": 5,
+  "design_md": 1.5,
+  "dev_hours": 164.5
+ },
+ "FT-012": {
+  "be_md": 3,
+  "fe_md": 2,
+  "design_md": 0.5,
+  "dev_hours": 73.5
+ },
+ "FT-013": {
+  "be_md": 4,
+  "fe_md": 1,
+  "design_md": 0,
+  "dev_hours": 70
+ },
+ "FT-014": {
+  "be_md": 4,
+  "fe_md": 1.5,
+  "design_md": 0.5,
+  "dev_hours": 80.5
+ },
+ "FT-049": {
+  "be_md": 3,
+  "fe_md": 1,
+  "design_md": 0,
+  "dev_hours": 56
+ },
+ "FT-019": {
+  "be_md": 5,
+  "fe_md": 3,
+  "design_md": 1,
+  "dev_hours": 119
+ },
+ "FT-020": {
+  "be_md": 3,
+  "fe_md": 3,
+  "design_md": 0.5,
+  "dev_hours": 87.5
+ },
+ "FT-021": {
+  "be_md": 3,
+  "fe_md": 0.5,
+  "design_md": 0,
+  "dev_hours": 49.0
+ },
+ "FT-022": {
+  "be_md": 4,
+  "fe_md": 0.5,
+  "design_md": 0,
+  "dev_hours": 63.0
+ },
+ "FT-023": {
+  "be_md": 4,
+  "fe_md": 1,
+  "design_md": 0,
+  "dev_hours": 70
+ },
+ "FT-025": {
+  "be_md": 3,
+  "fe_md": 0.5,
+  "design_md": 0,
+  "dev_hours": 49.0
+ },
+ "FT-026": {
+  "be_md": 5,
+  "fe_md": 4,
+  "design_md": 1,
+  "dev_hours": 133
+ },
+ "FT-027": {
+  "be_md": 8,
+  "fe_md": 3,
+  "design_md": 1,
+  "dev_hours": 161
+ },
+ "FT-024": {
+  "be_md": 4,
+  "fe_md": 2.5,
+  "design_md": 0.5,
+  "dev_hours": 94.5
+ },
+ "FT-029": {
+  "be_md": 6,
+  "fe_md": 5,
+  "design_md": 1,
+  "dev_hours": 161
+ },
+ "FT-030": {
+  "be_md": 3,
+  "fe_md": 3,
+  "design_md": 0.5,
+  "dev_hours": 87.5
+ },
+ "FT-037": {
+  "be_md": 10,
+  "fe_md": 8,
+  "design_md": 2,
+  "dev_hours": 266
+ },
+ "FT-038": {
+  "be_md": 10,
+  "fe_md": 3,
+  "design_md": 0.5,
+  "dev_hours": 185.5
+ },
+ "FT-039": {
+  "be_md": 4,
+  "fe_md": 2,
+  "design_md": 0,
+  "dev_hours": 84
+ },
+ "FT-040": {
+  "be_md": 5,
+  "fe_md": 3,
+  "design_md": 0.5,
+  "dev_hours": 115.5
+ },
+ "FT-041": {
+  "be_md": 3,
+  "fe_md": 2,
+  "design_md": 0.5,
+  "dev_hours": 73.5
+ }
+}

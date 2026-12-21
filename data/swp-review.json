@@ -1,0 +1,20 @@
+{
+  "E4-04a": {"final": 8, "reason": "Giữ: khóa dòng + rollback, phải test 2 phiên song song; ADR-004 đã chốt cách làm nên không lên 13"},
+  "E6-06a": {"final": 5, "reason": "Giữ: kiểm vùng nhiệt xe, cửa sổ giao, 1 tài xế 1 tuyến/ngày — 3 quy tắc trên 3 bảng"},
+  "E6-06b": {"final": 8, "reason": "Giữ: chưa chốt nhà cung cấp (E6-04), phải làm timeout + cache + cờ 24h; rủi ro ghi ở progress-report"},
+  "E6-06c": {"final": 5, "reason": "Giữ: timeline chỉ hiển thị, người lập kế hoạch gán bằng form (PREMISE P-D1), không kéo thả"},
+  "E6-07c": {"final": 5, "reason": "Giữ: cần đọc ca trước từ driver_duty_day, có 2 ngưỡng (vi phạm / cảnh báo)"},
+  "E6-07d": {"final": 8, "reason": "Nâng 5→8: nghỉ chia nhỏ ≥10 phút cộng dồn đủ 30 phút rồi mới reset bộ đếm 4h (P-A2) — nhiều ca biên; ma trận chấm S2 vì chỉ 1 hàm nên đánh giá thấp độ khó"},
+  "E6-07e": {"final": 8, "reason": "Giữ: cửa sổ trượt 2 ngày và 2 tuần, cách hiểu TB 2 ngày theo P-A3"},
+  "E6-07f": {"final": 5, "reason": "Giữ: cộng dồn PLAN; mốc đầu năm tính 3.300h theo P-A4"},
+  "E6-07h": {"final": 8, "reason": "Giữ: ≥3 ca biên × 7 quy tắc + ca đổi phiên bản quy tắc"},
+  "E6-08": {"final": 5, "reason": "Giữ: dùng lại bộ đếm của E6-07d, chỉ thêm vị trí chèn"},
+  "E6-09a": {"final": 5, "reason": "Giữ: chặn công bố + phiên bản bất biến, dùng lại cơ chế ADR-002/003"},
+  "E6-11": {"final": 5, "reason": "Giữ: 4 kịch bản E2E"},
+  "E0-04": {"final": 5, "reason": "Giữ: trigger chặn UPDATE/DELETE + correlation ID là nền cho mọi luồng"},
+  "E1-01": {"final": 2, "reason": "Hạ 3→2: dùng sẵn Supabase Auth, chỉ thêm kiểm status ≠ active (AS-L4-10)"},
+  "E2-04a": {"final": 5, "reason": "Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng"},
+  "E3-04": {"final": 5, "reason": "Giữ: state machine 6 trạng thái + chặn cách ly lot đã phân bổ"},
+  "E5-02": {"final": 5, "reason": "Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38)"},
+  "E7-01": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"}
+}

@@ -1,0 +1,55 @@
+{
+  "not_issue": {
+    "E0": "Read model đầy đủ cho kho sự kiện, IaC, giám sát, backup (LAB-1 sheet 03_Infrastructure): LAB-4 không có detail design, tính riêng ở phần hạ tầng",
+    "E1": "OIDC + MFA cho production: chưa có IdP của khách nên chưa estimate, chờ E1-02 (PREMISE P-D2)",
+    "E2": "SC-016 duyệt vùng nhiệt tạm: LAB-4 hoãn (PREMISE LAB-4 §3), chưa có bảng",
+    "E3": "Di chuyển vị trí, kiểm kê (FT-015..018): ngoài 4 luồng chính của LAB-4",
+    "E4": "—",
+    "E5": "POD, app tài xế, khiếu nại (SC-034..038): LAB-4 hoãn tới khi chốt thiết bị tài xế",
+    "E6": "Tối ưu tuyến tự động (AS-12, P-D1); giờ lái thực tế ACTUAL (P-A5)",
+    "E7": "UAT, kiểm dữ liệu migration (LAB-1 06_QA TS-09, TS-10): ngoài phạm vi sprint phát triển"
+  },
+  "constraint_why": {
+    "E6-01": "Bảng quy tắc là dữ liệu có phiên bản, không hard-code; seed bản 2024 ở trạng thái chưa active",
+    "E6-02": "Quy định có thể đổi; tuyến phải gắn đúng phiên bản hiệu lực lúc công bố, nguồn phải được kiểm lại trước khi active",
+    "E6-03": "Thời gian nghỉ tối thiểu và cách tính TB 2 ngày quyết định độ khó E6-07d/e; chưa có câu trả lời thì estimate dựa giả định P-A2, P-A3",
+    "E6-04": "Thời gian chạy giữa các điểm dừng lấy từ bản đồ là đầu vào của mọi phép tính giờ lái",
+    "E6-05": "RFP ghi giá trị là bản tóm tắt cần kiểm lại; sai nguồn = sai toàn bộ kết quả kiểm",
+    "E6-06a": "Gán đơn vào tuyến phải tách thời gian lái / chờ / giao ngay từ đầu vì chờ tính vào giờ ràng buộc chứ không tính vào giờ lái",
+    "E6-06b": "Ước lượng bản đồ quá 24h thì cấm công bố; timeout phải dùng cache để không chặn lập tuyến",
+    "E6-06c": "Người lập kế hoạch phải thấy đúng khoảng thời gian vi phạm để sửa tuyến",
+    "E6-07a": "Mọi quy tắc dùng chung timeline ca; tách riêng để test độc lập",
+    "E6-07b": "Giới hạn ngày 13h/15h — quy tắc đơn, test biên riêng",
+    "E6-07c": "Cần dữ liệu ca trước (ngày khác) → khác loại với quy tắc trong ngày",
+    "E6-07d": "Nghỉ chia nhỏ cộng dồn (P-A2) là quy tắc nhiều biến nhất; nâng 5→8 SWP khi review",
+    "E6-07e": "Cửa sổ trượt 2 ngày và 2 tuần, cách hiểu theo P-A3 — có thể đổi khi khách trả lời E6-03",
+    "E6-07f": "Tích lũy tháng/năm đọc nhiều tuyến đã công bố, khác tầng dữ liệu với kiểm theo tuyến",
+    "E6-07g": "Định dạng vi phạm dùng chung cho màn hình và chặn công bố",
+    "E6-07h": "Quy định pháp lý: mỗi quy tắc cần bộ ca biên riêng; tuyến cũ không bị áp phiên bản quy tắc mới",
+    "E6-08": "Chèn nghỉ dựa vào bộ đếm lái liên tục của E6-07d, không gộp được vào tạo tuyến",
+    "E6-09a": "Công bố = điểm chốt pháp lý: gắn phiên bản quy tắc, cấm khi có vi phạm, bản đã công bố bất biến",
+    "E6-09b": "Kiểm toán lại các phiên bản tuyến đã công bố",
+    "E6-10": "Sự kiện bất khả kháng ghi riêng, không được sửa kết quả tuân thủ đã tính",
+    "E6-11": "Nghiệm thu ACC-SCH-01 cần 4 kịch bản riêng của lập tuyến"
+  },
+  "lab1_why": {
+    "E0": "LAB-1 ước theo stack React + NestJS + AWS/Terraform (CM-01 25 MD gồm cả read model kho sự kiện, CM-02 13 MD design system). LAB-4 đổi sang Next.js + Supabase (ADR-001): Auth, RLS, migration có sẵn; LAB-5 chỉ lấy phần ADR-002/003 cần cho 4 luồng",
+    "E1": "LAB-1 FT-055 là OIDC + MFA (AS-13). LAB-5 làm Supabase Auth email/mật khẩu, OIDC chưa estimate (P-D2)",
+    "E2": "LAB-1 FT-011 (Implement 11 MD + Design 1,5 MD) tính UI thiết bị cầm tay + ảnh; wireframe SC-015 LAB-4 là web thường. Chia nhỏ theo detail design thấy nhiều phần dùng lại E0-04 (sự kiện), E0-09 (idempotency)",
+    "E3": "LAB-4 chỉ còn 1 API tìm + 1 màn hình chi tiết; lịch sử lot đọc từ bảng sự kiện chung (E0-04)",
+    "E4": "LAB-1 FT-026 tính cả màn hình nhập CSV riêng (Implement 9 MD); LAB-5 gộp vào SC-025. Phân bổ nguyên tử (E4-04a) đã có cách làm trong ADR-004 nên rủi ro thấp hơn lúc LAB-1",
+    "E5": "LAB-1 FT-029 tính UI quét mã trên thiết bị (Implement 11 MD); LAB-4 SC-029 là web nhập/quét bằng bàn phím",
+    "E6": "Chênh ít nhất. Engine kiểm giờ lái LAB-5 (E6-07a..g = 34 SWP ≈ 238h) **lớn hơn** LAB-1 FT-038 (Implement 13 MD + Design 0,5 MD → 185,5h sau hệ số) vì tách theo từng quy tắc và lộ độ khó của P-A2, P-A3. Bù lại màn hình lập tuyến nhỏ hơn: không kéo thả, không tối ưu tự động (P-D1)",
+    "E7": "LAB-1 không tính QA theo FT mà ở sheet 06_QA (cả dự án). Không so trực tiếp"
+  },
+  "epic_note": {
+    "E0": "RLS (E0-06) trượt sang Sprint 2",
+    "E1": "OIDC chờ khách (E1-02)",
+    "E2": "Issue cha E2-04 có 6 sub-issue",
+    "E3": "",
+    "E4": "E4-04a SWP 8 (đồng thời)",
+    "E5": "Phụ thuộc bảng vehicle (E0-02)",
+    "E6": "Ràng buộc giờ lái 2024; 3 issue cha, 13 sub-issue; đường găng tới Sprint 10",
+    "E7": "Chỉ việc QA"
+  }
+}

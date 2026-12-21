@@ -1,0 +1,65 @@
+# YCL ColdChain — Backlog LAB-5
+
+**Dự án:** YCL ColdChain (hệ thống chuỗi kho lạnh thực phẩm) · **Mã học viên:** xuanht-3570 · **Đề:** Product B
+
+## Tổng quan
+
+- **Nguồn:** break từ bộ spec LAB-4 nộp ngày **07/12/2026** (13 màn hình, 19 API, DB Design 42 bảng, Detail Design 4 luồng MF-00..04).
+- **PREMISE.md có thay đổi:** thêm thiết kế lập tuyến & giờ lái (P-01), chuyển bảng `vehicle`/`driver` (P-02), 5 giả định, 5 hướng chốt.
+- **Backlog:** 8 epic · 71 issue lá + 5 issue cha · **244 SWP ≈ 1.708 giờ**. Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
+- **Sprint giả lập đã chạy:** `Sprint 1` (07/12 – 18/12/2026) — xong 30/43 SWP, báo cáo ở [`progress-report.md`](progress-report.md). Sprint 2–10 đã xếp lịch, trạng thái Todo.
+
+## Link
+
+| | |
+|---|---|
+| Repo | <https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog> |
+| GitHub Project | PROJECT_URL |
+| Báo cáo HTML skill chấm SWP | [`swp-report/swp-report.html`](swp-report/swp-report.html) · bản xem trực tiếp: <https://xuanht-3570.github.io/ycl-coldchain-lab5-backlog/swp-report/swp-report.html> |
+
+INCOGNITO_CHECK
+
+## Cấu trúc repo
+
+| File / thư mục | Nội dung |
+|---|---|
+| `README.md` | File này |
+| `PREMISE.md` | Backlog khác LAB-4 ở đâu: spec thêm/sửa, giả định, hướng chốt (mã P-xx) |
+| `task-breakdown.md` | Nguyên tắc chia task, spec → issue, hạng mục giờ lái 2024, chỗ hở của spec LAB-4 |
+| `estimate.md` | Issue mẫu skill chọn + người chốt, cách quy ra giờ, tổng theo epic, so với LAB-1 |
+| `progress-report.md` | Báo cáo Sprint 1: trạng thái, burndown, rủi ro trễ |
+| `AI-report.md` | Dùng AI thế nào, review ra sao, lỗi AI và cách sửa |
+| `swp-report/` | Báo cáo HTML do skill `swp-scoring` sinh |
+| `skills/swp-scoring/` | Skill tự viết: ma trận Scope × Complexity → SWP, chọn issue mẫu, xuất HTML |
+| `design/` | Thiết kế bổ sung lập tuyến & giờ lái (PREMISE P-01) |
+| `data/` | Nguồn duy nhất: `backlog.json` (issue, Scope/Complexity, sprint, trạng thái), `swp-review.json` (người chốt), `dependencies.json`, `doc-notes.json`, `lab1-effort.json`; file sinh: `swp-scores.json`, `github-map.json`, `burndown-sprint-1.json` |
+| `tools/` | Script đẩy issue/sub-issue và field lên GitHub, xếp sprint, vẽ burndown, sinh bảng trong các file md |
+| `progress/` | Ảnh burndown |
+| `.gitignore` | Bỏ file biên dịch Python |
+
+Chạy lại toàn bộ (cần `gh` có scope `repo`, `project`):
+
+```bash
+python skills/swp-scoring/score-swp.py data/backlog.json data/swp-review.json swp-report/swp-report.html
+cd tools
+python plan-sprints.py            # xếp Sprint 2+ theo capacity + phụ thuộc
+python create-github-issues.py    # issue, sub-issue, nhãn (chạy lại = cập nhật)
+python setup-github-project.py    # Project, field, giá trị
+python render-burndown.py 1       # cần matplotlib
+python render-doc-tables.py       # điền các bảng <!-- AUTO --> trong file md
+```
+
+## Spec → epic
+
+<!-- AUTO:spec-epic -->
+| Spec (LAB-4 / PREMISE) | Epic trên Project | Ghi chú |
+|---|---|---|
+| system-architecture.md, ADR-001..005, Database Design | [#1](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/1) — Nền tảng kỹ thuật | — |
+| SC-001, SC-002, API-01, FT-055, FT-061 | [#2](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/2) — MF-00 Đăng nhập & trang chủ | — |
+| SC-013..015, API-02..05, FT-010..014, FT-049, DD inbound-confirm | [#3](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/3) — MF-01 Hẹn nhập, kiểm nhập & tạo lot | — |
+| SC-019, SC-020, API-06..08, FT-019, FT-020, DD lot-status | [#4](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/4) — MF-02 Tồn kho & trạng thái lot | — |
+| SC-024..026, API-09..13, FT-021..023, FT-025..027, ADR-004, DD allocation | [#5](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/5) — MF-03 Đơn hàng & phân bổ | — |
+| SC-027, SC-029, SC-030, API-14..19, FT-024, FT-029, FT-030, DD dispatch | [#6](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/6) — MF-04 Xuất hàng & lịch sử giao | — |
+| PREMISE P-01 (thêm), DB Design nhóm route + driver_rule_version, FT-037..041 | [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) — Lập tuyến & giới hạn giờ lái xe tải 2024 | Ràng buộc đặc thù Product B: giới hạn giờ lái xe tải từ 04/2024 |
+| system-architecture.md §NFR, R-06 (fixture) | [#8](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/8) — Kiểm thử xuyên luồng & nghiệm thu | LAB-1 tính ở sheet 06_QA, không theo FT |
+<!-- /AUTO:spec-epic -->

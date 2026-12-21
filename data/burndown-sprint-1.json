@@ -1,0 +1,72 @@
+[
+ {
+  "day": "2026-12-07",
+  "scope": 42,
+  "done": 0,
+  "remaining": 42,
+  "ideal": 42.0
+ },
+ {
+  "day": "2026-12-08",
+  "scope": 42,
+  "done": 3,
+  "remaining": 39,
+  "ideal": 37.3
+ },
+ {
+  "day": "2026-12-09",
+  "scope": 43,
+  "done": 5,
+  "remaining": 38,
+  "ideal": 32.7
+ },
+ {
+  "day": "2026-12-10",
+  "scope": 43,
+  "done": 8,
+  "remaining": 35,
+  "ideal": 28.0
+ },
+ {
+  "day": "2026-12-11",
+  "scope": 43,
+  "done": 12,
+  "remaining": 31,
+  "ideal": 23.3
+ },
+ {
+  "day": "2026-12-14",
+  "scope": 43,
+  "done": 15,
+  "remaining": 28,
+  "ideal": 18.7
+ },
+ {
+  "day": "2026-12-15",
+  "scope": 43,
+  "done": 22,
+  "remaining": 21,
+  "ideal": 14.0
+ },
+ {
+  "day": "2026-12-16",
+  "scope": 43,
+  "done": 25,
+  "remaining": 18,
+  "ideal": 9.3
+ },
+ {
+  "day": "2026-12-17",
+  "scope": 43,
+  "done": 29,
+  "remaining": 14,
+  "ideal": 4.7
+ },
+ {
+  "day": "2026-12-18",
+  "scope": 43,
+  "done": 30,
+  "remaining": 13,
+  "ideal": 0.0
+ }
+]
