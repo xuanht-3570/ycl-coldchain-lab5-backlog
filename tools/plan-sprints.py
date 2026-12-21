@@ -8,7 +8,7 @@ import json
 import re
 from datetime import date, timedelta
 
-from github_api import DATA, load_backlog
+from backlog_model import DATA, load_backlog, stories
 
 CAPACITY = 9            # SWP per person per sprint (1 SWP = 1 MD, 10 working days, ~90% focus)
 HOLIDAY_SPRINT = {2: 6}  # Sprint 2 spans the year-end holidays
@@ -22,7 +22,7 @@ def main():
     def cap(sp):
         return HOLIDAY_SPRINT.get(sp, CAPACITY)
 
-    leaves = [it for it in data["items"] if not it.get("parent")]
+    leaves = stories(data)  # tasks follow their story's sprint and owner
     for it in leaves:
         if it["sp"] == 1 and it["st"] != "Done":
             load[(2, it["o"])] = load.get((2, it["o"]), 0) + scores[it["k"]]["final"]

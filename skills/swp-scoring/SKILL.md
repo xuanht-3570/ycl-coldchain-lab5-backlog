@@ -48,6 +48,11 @@ python skills/swp-scoring/score-swp.py data/backlog.json data/swp-review.json sw
 - Đầu ra: báo cáo HTML (ma trận, phân bố theo epic, bảng mẫu R1–R4 có cột "Skill chấm" và "Người chốt") và `data/swp-scores.json` (SWP chốt cuối cùng cho mọi issue lá — đây là số ghi lên Project).
 - SWP chốt = giá trị trong `swp-review.json` nếu có, ngược lại = SWP skill chấm.
 
+## Kiểm độ hạt task (chuẩn WBS Sun*: 1 task = 1 người, 1–3 ngày công)
+
+SWP chấm ở tầng **story** (issue có Scope/Complexity). Story > 3 SWP phải có task con (`"task": true`, chỉ mang giờ `h`):
+mỗi task ≤ 21h (3 ngày × 7h) và tổng giờ task = giờ story. Vi phạm → script dừng, không xuất báo cáo.
+
 ## Quy đổi giờ
 
 `giờ = SWP chốt × hours_per_swp` (khai báo ở `backlog.json › meta`). Lý do chọn hệ số ghi ở `estimate.md`.

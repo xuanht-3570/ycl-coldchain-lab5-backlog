@@ -5,8 +5,8 @@ Skill: [`skills/swp-scoring`](skills/swp-scoring/SKILL.md) (tự viết) — ma 
 
 ## 1. Issue mẫu skill chọn để kiểm
 
-Skill chọn 18 / 71 issue theo 4 quy tắc: R1 SWP ≥ 8 · R2 nhãn `driver-2024` và SWP ≥ 5 · R3 từ khóa khó nhưng Complexity ≤ C2 · R4 epic chưa có mẫu.
-Người review sửa 2, giữ 16. Tổng: skill 242 SWP → chốt **244 SWP**.
+SWP chấm ở tầng story (71 story). Skill chọn mẫu theo 4 quy tắc: R1 SWP ≥ 8 · R2 nhãn `driver-2024` và SWP ≥ 5 · R3 từ khóa khó nhưng Complexity ≤ C2 · R4 epic chưa có mẫu.
+Lần review đầu skill chọn 18 mẫu; người review sửa 2, giữ 16. Sau khi giải tán epic E7 theo chuẩn Sun\* (epic không chia theo phase), mẫu R4 của E7 (E7-01, nay là E5-07, giữ 5 SWP) không còn được chọn, nên bảng dưới còn 17 dòng — kết quả review của E5-07 vẫn giữ trong `data/swp-review.json`. Tổng: skill 242 SWP → chốt **244 SWP**.
 
 <!-- AUTO:samples -->
 | Issue | Lý do skill chọn | Skill chấm (Scope × Complexity → SWP) | Bạn chốt | Lý do |
@@ -28,10 +28,9 @@ Người review sửa 2, giữ 16. Tổng: skill 242 SWP → chốt **244 SWP**.
 | [#26](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/26) API-05 nhận kết quả kiểm từng dòng, idempotent, cập nhật trạng thái hẹn | R4 | S3 × C3 → 5 | 5 | Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng |
 | [#37](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/37) API-08 chuyển trạng thái lot (state machine, lý do, chặn cách ly lot đã phân bổ) | R4 | S3 × C3 → 5 | 5 | Giữ: state machine 6 trạng thái + chặn cách ly lot đã phân bổ |
 | [#53](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/53) API-16 + SC-029 kiểm pick/xếp xe từng dòng (lot, SL, vùng nhiệt lot và xe) | R4 | S3 × C3 → 5 | 5 | Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38) |
-| [#82](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/82) E2E xuyên luồng MF-01 → MF-04 với dữ liệu fixture | R4 | S4 × C2 → 5 | 5 | Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E |
 <!-- /AUTO:samples -->
 
-16 issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma trận. Ngoài 18 mẫu, 53 issue còn lại lấy SWP của skill.
+Các issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma trận. Ngoài mẫu, các story còn lại lấy SWP của skill.
 
 ## 2. Cách quy ra giờ
 
@@ -39,28 +38,28 @@ Người review sửa 2, giữ 16. Tổng: skill 242 SWP → chốt **244 SWP**.
 - **Quy tắc:** `giờ = SWP đã review × 7`. 1 SWP = 0,5 ngày công code × (1 + FixBug 0,3 + UT 0,7) = 1 ngày công = 7h — đúng hệ số và giờ/ngày của template estimate Sun* mà LAB-1 dùng.
 - **Vì sao:** (1) Giờ suy từ point nên không có 2 con số mâu thuẫn trên cùng issue; review chỉ cần sửa 1 chỗ. (2) Cùng hệ số với LAB-1 nên so sánh được ở mục 4. (3) Lần đầu dùng 4,5h/SWP (chỉ tính code) thì tổng chỉ bằng 37% LAB-1 — đã bỏ vì thiếu UT và sửa lỗi (xem AI-report).
 - **Áp dụng nhất quán:** hệ số khai ở 1 chỗ (`data/backlog.json › meta.hours_per_swp`); script skill tính giờ cho mọi issue lá; script đẩy lên Project ghi field `Giờ ước lượng` từ kết quả đó. Issue làm rõ (BrSE) cũng theo quy tắc này (1 SWP = 7h: soạn câu hỏi, theo dõi, cập nhật spec).
-- **Giờ chưa tính:** PM, họp, BrSE dịch spec, hạ tầng, test hệ thống cả dự án — LAB-1 tính ở sheet riêng (07_Spec・PM・Non-dev, 03_Infrastructure, 06_QA).
+- **Chia xuống task:** story > 3 SWP chia task ≤ 21h (3 ngày công, chuẩn WBS Sun\*), tổng giờ task = giờ story (skill kiểm). Field `Estimate (h)` trên Project ghi ở task, hoặc ở story nếu story ≤ 3 SWP — không đếm trùng.
+- **Giờ chưa tính:** hệ số **Buffer 0,3** và **Management 0,2** của template Sun\* (sheet Appendix), PM, họp, BrSE dịch spec, hạ tầng, test hệ thống cả dự án — LAB-1 tính ở sheet riêng (07_Spec・PM・Non-dev, 03_Infrastructure, 06_QA). Muốn ra giá gửi khách thì phải cộng các phần này.
 
 ## 3. Tổng theo epic
 
 <!-- AUTO:epic-totals -->
-| Epic | Số issue (lá) | Tổng SWP | Tổng giờ | Ghi chú |
-|---|---|---|---|---|
-| [#1](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/1) Nền tảng kỹ thuật | 9 | 30 | 210 | RLS (E0-06) trượt sang Sprint 2 |
-| [#2](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/2) MF-00 Đăng nhập & trang chủ | 4 | 8 | 56 | OIDC chờ khách (E1-02) |
-| [#3](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/3) MF-01 Hẹn nhập, kiểm nhập & tạo lot | 11 | 28 | 196 | Issue cha E2-04 có 6 sub-issue |
-| [#4](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/4) MF-02 Tồn kho & trạng thái lot | 5 | 12 | 84 | — |
-| [#5](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/5) MF-03 Đơn hàng & phân bổ | 12 | 41 | 287 | E4-04a SWP 8 (đồng thời) |
-| [#6](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/6) MF-04 Xuất hàng & lịch sử giao | 6 | 23 | 161 | Phụ thuộc bảng vehicle (E0-02) |
-| [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) Lập tuyến & giới hạn giờ lái xe tải 2024 | 21 | 89 | 623 | Ràng buộc giờ lái 2024; 3 issue cha, 13 sub-issue; đường găng tới Sprint 10 |
-| [#8](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/8) Kiểm thử xuyên luồng & nghiệm thu | 3 | 13 | 91 | Chỉ việc QA |
-| **Tổng** | 71 | 244 | 1.708 | Không tính 8 epic và 5 issue cha (container) |
+| Epic | Số story | Số task | Tổng SWP | Tổng giờ | Ghi chú |
+|---|---|---|---|---|---|
+| [#1](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/1) Nền tảng kỹ thuật | 10 | 4 | 33 | 231 | RLS (E0-06) trượt sang Sprint 2; E0-10 kiểm bảo mật |
+| [#2](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/2) MF-00 Đăng nhập & trang chủ | 4 | 0 | 8 | 56 | OIDC chờ khách (E1-02) |
+| [#3](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/3) MF-01 Hẹn nhập, kiểm nhập & tạo lot | 11 | 2 | 28 | 196 | Issue cha E2-04 có 6 sub-issue |
+| [#4](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/4) MF-02 Tồn kho & trạng thái lot | 5 | 2 | 12 | 84 | — |
+| [#5](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/5) MF-03 Đơn hàng & phân bổ | 13 | 11 | 46 | 322 | E4-04a SWP 8 (đồng thời); E4-09 test hiệu năng |
+| [#6](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/6) MF-04 Xuất hàng & lịch sử giao | 7 | 8 | 28 | 196 | Phụ thuộc bảng vehicle (E0-02); E5-07 E2E xuyên luồng MF-01 → MF-04 |
+| [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) Lập tuyến & giới hạn giờ lái xe tải 2024 | 21 | 26 | 89 | 623 | Ràng buộc giờ lái 2024; đường găng tới Sprint 10 |
+| **Tổng** | 71 | 53 | 244 | 1.708 | Không tính epic và issue cha (container) |
 <!-- /AUTO:epic-totals -->
 
 Kế hoạch sprint (capacity theo PREMISE P-A1, có xét phụ thuộc trong [`data/dependencies.json`](data/dependencies.json)):
 
 <!-- AUTO:sprint-plan -->
-| Sprint | Bắt đầu | SWP | Giờ | Số issue |
+| Sprint | Bắt đầu | SWP | Giờ | Số story |
 |---|---|---|---|---|
 | Sprint 1 | 2026-12-07 | 43 | 301 | 18 |
 | Sprint 2 | 2026-12-21 | 13 | 91 | 7 |
@@ -89,7 +88,6 @@ LAB-5 (giờ, dev) = issue lá của epic **trừ** việc QA (`test`) và làm 
 | MF-03 Đơn hàng & phân bổ (FT-021, FT-022, FT-023, FT-025, FT-026, FT-027) | 525 | 224 | -57% | LAB-1 FT-026 tính cả màn hình nhập CSV riêng (Implement 9 MD); LAB-5 gộp vào SC-025. Phân bổ nguyên tử (E4-04a) đã có cách làm trong ADR-004 nên rủi ro thấp hơn lúc LAB-1 |
 | MF-04 Xuất hàng & lịch sử giao (FT-024, FT-029, FT-030) | 343 | 140 | -59% | LAB-1 FT-029 tính UI quét mã trên thiết bị (Implement 11 MD); LAB-4 SC-029 là web nhập/quét bằng bàn phím |
 | Lập tuyến & giới hạn giờ lái xe tải 2024 (FT-037, FT-038, FT-039, FT-040, FT-041) | 724 | 518 | -29% | Chênh ít nhất. Engine kiểm giờ lái LAB-5 (E6-07a..g = 34 SWP ≈ 238h) **lớn hơn** LAB-1 FT-038 (Implement 13 MD + Design 0,5 MD → 185,5h sau hệ số) vì tách theo từng quy tắc và lộ độ khó của P-A2, P-A3. Bù lại màn hình lập tuyến nhỏ hơn: không kéo thả, không tối ưu tự động (P-D1) |
-| Kiểm thử xuyên luồng & nghiệm thu | — (06_QA) | 91 (QA) | — | LAB-1 không tính QA theo FT mà ở sheet 06_QA (cả dự án). Không so trực tiếp |
 | **Tổng (dev)** | 3.006 | 1.379 | -54% | Xem đoạn dưới bảng |
 <!-- /AUTO:lab1-compare -->
 

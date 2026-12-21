@@ -11,7 +11,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from github_api import DATA, ROOT, load_backlog  # noqa: E402
+from backlog_model import DATA, load_backlog, stories  # noqa: E402
+from github_api import ROOT  # noqa: E402
 
 BLUE, ORANGE, GRAY, INK, INK2 = "#257de0", "#f47230", "#8c8c8c", "#191919", "#666666"
 
@@ -24,7 +25,7 @@ def working_days(start, days):
 def series(data, scores, sprint_no):
     sp = data["meta"]["sprints"][sprint_no - 1]
     days = working_days(sp["start"], sp["days"])
-    items = [it for it in data["items"] if it.get("sp") == sprint_no and not it.get("parent")]
+    items = [it for it in stories(data) if it.get("sp") == sprint_no]
     rows = []
     for d in days:
         scope = sum(scores[it["k"]]["final"] for it in items if date.fromisoformat(it.get("added", sp["start"])) <= d)

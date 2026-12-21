@@ -13,6 +13,7 @@ from pathlib import Path
 MATRIX = {1: [1, 1, 2, 3], 2: [1, 2, 3, 5], 3: [2, 3, 5, 8], 4: [3, 5, 8, 13]}
 HARD_WORDS = re.compile(r"đồng thời|nguyên tử|tích lũy|trung bình|bản đồ|state machine|idempotent|engine|cửa sổ", re.I)
 CONSTRAINT_LABEL = "driver-2024"
+MAX_TASK_SWP, MAX_TASK_HOURS = 3, 21  # Sun* WBS: 1 task = 1 assignee, 1-3 working days (7h/day)
 
 
 def score(item):
@@ -49,6 +50,20 @@ def final_scores(leaves, review, hours_per_swp):
         final = review.get(it["k"], {}).get("final", skill)
         out[it["k"]] = {"skill": skill, "final": final, "hours": round(final * hours_per_swp, 1)}
     return out
+
+
+def check_tasks(data, scores):
+    """Sun* task rule: a story > MAX_TASK_SWP must be split into tasks of <= MAX_TASK_HOURS that add up to it."""
+    tasks = [it for it in data["items"] if it.get("task")]
+    errors = [f"{t['k']}: {t['h']}h > {MAX_TASK_HOURS}h" for t in tasks if t["h"] > MAX_TASK_HOURS]
+    for key, sc in scores.items():
+        mine = [t["h"] for t in tasks if t["p"] == key]
+        if sc["final"] > MAX_TASK_SWP and not mine:
+            errors.append(f"{key}: {sc['final']} SWP > {MAX_TASK_SWP} but has no tasks")
+        if mine and sum(mine) != sc["hours"]:
+            errors.append(f"{key}: tasks {sum(mine)}h != story {sc['hours']}h")
+    if errors:
+        sys.exit("Task rule violations:\n  " + "\n  ".join(errors))
 
 
 def esc(v):
@@ -105,12 +120,14 @@ def main(backlog_path, review_path, report_path):
     data = json.loads(Path(backlog_path).read_text(encoding="utf-8"))
     rp = Path(review_path)
     review = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
-    leaves = [it for it in data["items"] if not it.get("parent")]
+    # Stories = items carrying Scope/Complexity; containers ("parent") and tasks ("task", hours only) are not scored.
+    leaves = [it for it in data["items"] if not it.get("parent") and not it.get("task")]
     bad = [it["k"] for it in leaves if it.get("s") not in MATRIX or it.get("c") not in (1, 2, 3, 4)]
     if bad:
         sys.exit(f"Missing/invalid Scope or Complexity: {bad}")
     picked = pick_samples(leaves, data["epics"])
     scores = final_scores(leaves, review, data["meta"]["hours_per_swp"])
+    check_tasks(data, scores)
     out = Path(report_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(data, leaves, picked, scores, review), encoding="utf-8")

@@ -6,8 +6,7 @@
     "E3": "Di chuyển vị trí, kiểm kê (FT-015..018): ngoài 4 luồng chính của LAB-4",
     "E4": "—",
     "E5": "POD, app tài xế, khiếu nại (SC-034..038): LAB-4 hoãn tới khi chốt thiết bị tài xế",
-    "E6": "Tối ưu tuyến tự động (AS-12, P-D1); giờ lái thực tế ACTUAL (P-A5)",
-    "E7": "UAT, kiểm dữ liệu migration (LAB-1 06_QA TS-09, TS-10): ngoài phạm vi sprint phát triển"
+    "E6": "Tối ưu tuyến tự động (AS-12, P-D1); giờ lái thực tế ACTUAL (P-A5)"
   },
   "constraint_why": {
     "E6-01": "Bảng quy tắc là dữ liệu có phiên bản, không hard-code; seed bản 2024 ở trạng thái chưa active",
@@ -39,17 +38,15 @@
     "E3": "LAB-4 chỉ còn 1 API tìm + 1 màn hình chi tiết; lịch sử lot đọc từ bảng sự kiện chung (E0-04)",
     "E4": "LAB-1 FT-026 tính cả màn hình nhập CSV riêng (Implement 9 MD); LAB-5 gộp vào SC-025. Phân bổ nguyên tử (E4-04a) đã có cách làm trong ADR-004 nên rủi ro thấp hơn lúc LAB-1",
     "E5": "LAB-1 FT-029 tính UI quét mã trên thiết bị (Implement 11 MD); LAB-4 SC-029 là web nhập/quét bằng bàn phím",
-    "E6": "Chênh ít nhất. Engine kiểm giờ lái LAB-5 (E6-07a..g = 34 SWP ≈ 238h) **lớn hơn** LAB-1 FT-038 (Implement 13 MD + Design 0,5 MD → 185,5h sau hệ số) vì tách theo từng quy tắc và lộ độ khó của P-A2, P-A3. Bù lại màn hình lập tuyến nhỏ hơn: không kéo thả, không tối ưu tự động (P-D1)",
-    "E7": "LAB-1 không tính QA theo FT mà ở sheet 06_QA (cả dự án). Không so trực tiếp"
+    "E6": "Chênh ít nhất. Engine kiểm giờ lái LAB-5 (E6-07a..g = 34 SWP ≈ 238h) **lớn hơn** LAB-1 FT-038 (Implement 13 MD + Design 0,5 MD → 185,5h sau hệ số) vì tách theo từng quy tắc và lộ độ khó của P-A2, P-A3. Bù lại màn hình lập tuyến nhỏ hơn: không kéo thả, không tối ưu tự động (P-D1)"
   },
   "epic_note": {
-    "E0": "RLS (E0-06) trượt sang Sprint 2",
+    "E0": "RLS (E0-06) trượt sang Sprint 2; E0-10 kiểm bảo mật",
     "E1": "OIDC chờ khách (E1-02)",
     "E2": "Issue cha E2-04 có 6 sub-issue",
     "E3": "",
-    "E4": "E4-04a SWP 8 (đồng thời)",
-    "E5": "Phụ thuộc bảng vehicle (E0-02)",
-    "E6": "Ràng buộc giờ lái 2024; 3 issue cha, 13 sub-issue; đường găng tới Sprint 10",
-    "E7": "Chỉ việc QA"
+    "E4": "E4-04a SWP 8 (đồng thời); E4-09 test hiệu năng",
+    "E5": "Phụ thuộc bảng vehicle (E0-02); E5-07 E2E xuyên luồng MF-01 → MF-04",
+    "E6": "Ràng buộc giờ lái 2024; đường găng tới Sprint 10"
   }
 }

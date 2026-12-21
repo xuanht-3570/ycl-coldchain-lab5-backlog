@@ -6,7 +6,8 @@
 
 - **Nguồn:** break từ bộ spec LAB-4 nộp ngày **07/12/2026** (13 màn hình, 19 API, DB Design 42 bảng, Detail Design 4 luồng MF-00..04).
 - **PREMISE.md có thay đổi:** thêm thiết kế lập tuyến & giờ lái (P-01), chuyển bảng `vehicle`/`driver` (P-02), 5 giả định, 5 hướng chốt.
-- **Backlog:** 8 epic · 71 issue lá + 5 issue cha · **244 SWP ≈ 1.708 giờ**. Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
+- **Backlog:** 7 epic · 5 issue cha · 71 story (có SWP) · 53 task con (≤ 21h) = 136 issue · **244 SWP ≈ 1.708 giờ**. Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
+- **Theo chuẩn Sun\*:** Epic → Story (SWP) → Task (≤ 21h, 1 assignee); field Project theo checklist A1–A8; nhãn phase + tracker — chi tiết ở [`task-breakdown.md`](task-breakdown.md) mục 1.
 - **Sprint giả lập đã chạy:** `Sprint 1` (07/12 – 18/12/2026) — xong 30/43 SWP, báo cáo ở [`progress-report.md`](progress-report.md). Sprint 2–10 đã xếp lịch, trạng thái Todo.
 
 ## Link
@@ -27,13 +28,14 @@ INCOGNITO_CHECK
 | `PREMISE.md` | Backlog khác LAB-4 ở đâu: spec thêm/sửa, giả định, hướng chốt (mã P-xx) |
 | `task-breakdown.md` | Nguyên tắc chia task, spec → issue, hạng mục giờ lái 2024, chỗ hở của spec LAB-4 |
 | `estimate.md` | Issue mẫu skill chọn + người chốt, cách quy ra giờ, tổng theo epic, so với LAB-1 |
-| `progress-report.md` | Báo cáo Sprint 1: trạng thái, burndown, rủi ro trễ |
+| `progress-report.md` | Báo cáo Sprint 1 (nội bộ): trạng thái, ước lượng/thực tế, burndown, rủi ro trễ |
+| `progress-report.ja.md` | Bản tiếng Nhật gửi khách, cùng số liệu |
 | `AI-report.md` | Dùng AI thế nào, review ra sao, lỗi AI và cách sửa |
 | `swp-report/` | Báo cáo HTML do skill `swp-scoring` sinh |
 | `skills/swp-scoring/` | Skill tự viết: ma trận Scope × Complexity → SWP, chọn issue mẫu, xuất HTML |
 | `design/` | Thiết kế bổ sung lập tuyến & giờ lái (PREMISE P-01) |
-| `data/` | Nguồn duy nhất: `backlog.json` (issue, Scope/Complexity, sprint, trạng thái), `swp-review.json` (người chốt), `dependencies.json`, `doc-notes.json`, `lab1-effort.json`; file sinh: `swp-scores.json`, `github-map.json`, `burndown-sprint-1.json` |
-| `tools/` | Script đẩy issue/sub-issue và field lên GitHub, xếp sprint, vẽ burndown, sinh bảng trong các file md |
+| `data/` | Nguồn duy nhất: `backlog.json` (issue, Scope/Complexity, sprint, trạng thái), `swp-review.json` (người chốt), `dependencies.json`, `doc-notes.json`, `lab1-effort.json`, `ft-priority.json`; file sinh: `swp-scores.json`, `github-map.json`, `burndown-sprint-1.json` |
+| `tools/` | `backlog_model.py` (story/task, kế thừa field), `github_api.py`; script đẩy issue/sub-issue và field lên GitHub, xếp sprint, vẽ burndown, sinh bảng trong các file md |
 | `progress/` | Ảnh burndown |
 | `.gitignore` | Bỏ file biên dịch Python |
 
@@ -61,5 +63,4 @@ python render-doc-tables.py       # điền các bảng <!-- AUTO --> trong file
 | SC-024..026, API-09..13, FT-021..023, FT-025..027, ADR-004, DD allocation | [#5](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/5) — MF-03 Đơn hàng & phân bổ | — |
 | SC-027, SC-029, SC-030, API-14..19, FT-024, FT-029, FT-030, DD dispatch | [#6](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/6) — MF-04 Xuất hàng & lịch sử giao | — |
 | PREMISE P-01 (thêm), DB Design nhóm route + driver_rule_version, FT-037..041 | [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) — Lập tuyến & giới hạn giờ lái xe tải 2024 | Ràng buộc đặc thù Product B: giới hạn giờ lái xe tải từ 04/2024 |
-| system-architecture.md §NFR, R-06 (fixture) | [#8](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/8) — Kiểm thử xuyên luồng & nghiệm thu | LAB-1 tính ở sheet 06_QA, không theo FT |
 <!-- /AUTO:spec-epic -->

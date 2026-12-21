@@ -16,5 +16,5 @@
   "E2-04a": {"final": 5, "reason": "Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng"},
   "E3-04": {"final": 5, "reason": "Giữ: state machine 6 trạng thái + chặn cách ly lot đã phân bổ"},
   "E5-02": {"final": 5, "reason": "Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38)"},
-  "E7-01": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"}
+  "E5-07": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"}
 }

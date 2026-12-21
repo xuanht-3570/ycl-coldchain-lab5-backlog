@@ -1,4 +1,4 @@
-"""Thin wrappers around the `gh` CLI plus shared backlog loading, used by the tools/*.py scripts."""
+"""Thin wrappers around the `gh` CLI and the key -> GitHub issue map, used by the tools/*.py scripts."""
 import json
 import subprocess
 from pathlib import Path
@@ -33,12 +33,6 @@ def rest(method, path, payload=None):
     return json.loads(_run([*args, "--input", "-"], stdin=json.dumps(payload)) or "null")
 
 
-def load_backlog():
-    data = json.loads((DATA / "backlog.json").read_text(encoding="utf-8"))
-    scores = json.loads((DATA / "swp-scores.json").read_text(encoding="utf-8"))["scores"]
-    return data, scores
-
-
 def load_map():
     return json.loads(MAP_FILE.read_text(encoding="utf-8")) if MAP_FILE.exists() else {}
 
@@ -46,11 +40,3 @@ def load_map():
 def save_map(mapping):
     MAP_FILE.write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding="utf-8")
 
-
-def epic_of(key):
-    return key.split("-")[0]
-
-
-def parent_of(item):
-    """Parent key on GitHub: sub-issue -> its parent issue; issue -> its epic."""
-    return item.get("p") or epic_of(item["k"])
