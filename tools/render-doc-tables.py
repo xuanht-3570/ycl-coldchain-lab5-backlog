@@ -54,6 +54,10 @@ class Ctx:
     def n_tasks(self, its):
         return sum(len(tasks_of(self.data, i["k"])) for i in its)
 
+    def task_swp(self, its):
+        """SWP of the tasks under these stories: shown for reference, never added to the totals."""
+        return sum(self.scores[t["k"]]["final"] for i in its for t in tasks_of(self.data, i["k"]))
+
 
 def backlog_blocks(c, notes):
     b, epics = {}, c.data["epics"]
@@ -77,17 +81,26 @@ def backlog_blocks(c, notes):
 
 def estimate_blocks(c, notes):
     b, epics = {}, c.data["epics"]
-    samples = json.loads((DATA / "swp-scores.json").read_text(encoding="utf-8"))["samples"]
+    sc_file = json.loads((DATA / "swp-scores.json").read_text(encoding="utf-8"))
+    samples = sc_file["samples"]
     review = json.loads((DATA / "swp-review.json").read_text(encoding="utf-8"))
     by_key = {it["k"]: it for it in c.stories}
     b["samples"] = table(["Issue", "Lý do skill chọn", "Skill chấm (Scope × Complexity → SWP)", "Bạn chốt", "Lý do"], [
         (f"{c.link(k)} {c.title(k)}", ", ".join(r), f"S{by_key[k]['s']} × C{by_key[k]['c']} → {c.scores[k]['skill']}",
          c.scores[k]["final"], review[k]["reason"]) for k, r in samples.items()])
+    tasks = {it["k"]: it for it in c.data["items"] if it.get("task")}
+    b["task-samples"] = table(["Task", "Lý do skill chọn", "Skill chấm (Scope × Complexity → SWP)", "Bạn chốt", "Lý do"], [
+        (f"{c.link(k)} {c.title(k)} (story {tasks[k]['p']})", ", ".join(r),
+         f"S{tasks[k]['s']} × C{tasks[k]['c']} → {c.scores[k]['skill']}",
+         review[k]["final"] if k in review else "—", review[k]["reason"] if k in review else "chờ người review")
+        for k, r in sc_file.get("task_samples", {}).items()])
     rows = [(f"{c.link(ep['k'])} {ep['t']}", len(c.in_epic(ep["k"])), c.n_tasks(c.in_epic(ep["k"])),
-             c.swp(c.in_epic(ep["k"])), fmt(c.hours(c.in_epic(ep["k"]))), notes["epic_note"][ep["k"]] or "—") for ep in epics]
+             c.swp(c.in_epic(ep["k"])), fmt(c.hours(c.in_epic(ep["k"]))), c.task_swp(c.in_epic(ep["k"])),
+             notes["epic_note"][ep["k"]] or "—") for ep in epics]
     rows.append(("**Tổng**", len(c.stories), c.n_tasks(c.stories), c.swp(c.stories), fmt(c.hours(c.stories)),
-                 "Không tính epic và issue cha (container)"))
-    b["epic-totals"] = table(["Epic", "Số story", "Số task", "Tổng SWP", "Tổng giờ", "Ghi chú"], rows)
+                 c.task_swp(c.stories), "Cộng ở story; không tính epic, issue cha, SWP task"))
+    b["epic-totals"] = table(["Epic", "Số story", "Số task", "Tổng SWP (story)", "Tổng giờ (story)",
+                              "SWP task (tham khảo, không cộng)", "Ghi chú"], rows)
     lab1 = json.loads((DATA / "lab1-effort.json").read_text(encoding="utf-8"))
     rows, t1, t5 = [], 0, 0
     for ep in epics:

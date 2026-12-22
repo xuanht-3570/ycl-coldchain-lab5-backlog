@@ -1,7 +1,8 @@
 """Create/update labels, epics, stories, sub-issues and tasks on GitHub from data/backlog.json (idempotent via github-map.json).
 
 Run after skills/swp-scoring/score-swp.py so SWP/hours in the issue body are the reviewed values.
-Labels follow the Sun* PM kit: one phase label (requirements / development / testing) + one tracker label (feature / task).
+Labels follow the Sun* PM kit: one phase label (requirements / development / testing) + one tracker label by layer:
+story = `feature` (QA / clarification story = `task`), task (sub-issue of a story) = `task`.
 """
 from backlog_model import effective, load_backlog, parent_of, phase_label, tasks_of, tracker_label
 from github_api import OWNER, REPO, load_map, rest, save_map
@@ -13,17 +14,19 @@ LABELS = {
     "requirements": ("0e8a16", "Phase: định nghĩa yêu cầu"),
     "development": ("1d76db", "Phase: phát triển"),
     "testing": ("c5def5", "Phase: kiểm thử"),
-    "feature": ("a2eeef", "Tracker: chức năng"),
-    "task": ("ededed", "Tracker: việc khác (làm rõ, kiểm thử)"),
+    "feature": ("a2eeef", "Tracker: story chức năng"),
+    "task": ("ededed", "Tracker: task con của story; story làm rõ / kiểm thử"),
 }
 OBSOLETE_LABELS = ["test"]
 
 
 def ensure_labels():
-    existing = {lb["name"] for lb in rest("GET", f"repos/{REPO}/labels?per_page=100")}
+    existing = {lb["name"]: lb for lb in rest("GET", f"repos/{REPO}/labels?per_page=100")}
     for name, (color, desc) in LABELS.items():
         if name not in existing:
             rest("POST", f"repos/{REPO}/labels", {"name": name, "color": color, "description": desc})
+        elif existing[name]["description"] != desc:
+            rest("PATCH", f"repos/{REPO}/labels/{name}", {"description": desc})
     for name in OBSOLETE_LABELS:
         if name in existing:
             rest("DELETE", f"repos/{REPO}/labels/{name}")
@@ -41,14 +44,16 @@ def ac_block(it):
 def item_body(it, data, scores, owners):
     who = owners[it["o"]]
     if it.get("parent"):
-        return f"**Spec LAB-4:** {it['spec']}\n\nIssue cha (container). SWP ở các story con, giờ ở task."
+        return f"**Spec LAB-4:** {it['spec']}\n\nIssue cha (container). SWP và giờ ở các story con."
     if it.get("task"):
+        sc = scores[it["k"]]
         return (f"Task của story **{it['p']}** (Sun*: 1 task = 1 người, ≤ 3 ngày công).\n\n"
-                f"| Giờ ước lượng | Phụ trách (giả định) |\n|---|---|\n| {it['h']} | {who} |")
+                f"| Scope | Complexity | SWP (skill, không cộng vào tổng) | Estimate (h) | Phụ trách (giả định) |\n"
+                f"|---|---|---|---|---|\n| S{it['s']} | C{it['c']} | {sc['final']} | {it['h']} | {who} |")
     sc, tasks = scores[it["k"]], tasks_of(data, it["k"])
-    split = (f"\n\nStory > 3 SWP → chia {len(tasks)} task (sub-issue), giờ ghi ở task." if tasks else "")
+    split = (f"\n\nStory > 3 SWP → chia {len(tasks)} task (sub-issue); Estimate (h) của story = tổng giờ task." if tasks else "")
     return (f"**Spec LAB-4:** {it['spec']}\n\n**Tiêu chí xong**\n{ac_block(it)}\n\n"
-            f"| Scope | Complexity | SWP (skill) | SWP (đã review) | Giờ ước lượng | Phụ trách (giả định) |\n"
+            f"| Scope | Complexity | SWP (skill) | SWP (đã review) | Estimate (h) | Phụ trách (giả định) |\n"
             f"|---|---|---|---|---|---|\n"
             f"| S{it['s']} | C{it['c']} | {sc['skill']} | {sc['final']} | {sc['hours']:g} | {who} |{split}")
 

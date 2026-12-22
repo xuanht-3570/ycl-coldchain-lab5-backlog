@@ -1,7 +1,8 @@
-"""Score SWP for every leaf issue of a backlog (Scope x Complexity matrix), pick review samples, write an HTML report.
+"""Score SWP for every story and task of a backlog (Scope x Complexity matrix), pick review samples, write an HTML report.
 
 Usage: python score-swp.py <backlog.json> <swp-review.json> <report.html>
-Also writes <dir of backlog.json>/swp-scores.json = final SWP + hours per leaf issue (what goes onto the Project).
+Also writes <dir of backlog.json>/swp-scores.json = final SWP + hours per story ("scores") and per task ("task_scores").
+Totals (SWP, hours) are summed on stories only; task SWP is the point shown on each task, never added on top.
 """
 import html
 import json
@@ -43,6 +44,23 @@ def pick_samples(leaves, epics):
     return picked
 
 
+def task_scores(tasks, review):
+    """Task SWP uses the same matrix; hours stay the task's share of its story hours (story SWP x rate)."""
+    out = {}
+    for t in tasks:
+        skill = score(t)
+        out[t["k"]] = {"skill": skill, "final": review.get(t["k"], {}).get("final", skill), "hours": t["h"]}
+    return out
+
+
+def check_task_scale(tasks, by_key):
+    """A task is part of its story: its Scope / Complexity cannot exceed the story's."""
+    bad = [t["k"] for t in tasks if t.get("s") not in MATRIX or t.get("c") not in (1, 2, 3, 4)
+           or t["s"] > by_key[t["p"]]["s"] or t["c"] > by_key[t["p"]]["c"]]
+    if bad:
+        sys.exit(f"Task Scope/Complexity missing or above its story: {bad}")
+
+
 def final_scores(leaves, review, hours_per_swp):
     out = {}
     for it in leaves:
@@ -70,7 +88,24 @@ def esc(v):
     return html.escape(str(v))
 
 
-def render(data, leaves, picked, scores, review):
+def task_section(tasks, t_picked, t_scores, review):
+    """HTML section 5: task SWP (same matrix), task samples per R1-R4, all tasks."""
+    by_key = {t["k"]: t for t in tasks}
+    rows = "".join(
+        f"<tr><td>{esc(k)}</td><td>{esc(by_key[k]['t'])}</td><td>{', '.join(r)}</td>"
+        f"<td>S{by_key[k]['s']} × C{by_key[k]['c']} → {t_scores[k]['skill']}</td><td>{t_scores[k]['final']}</td>"
+        f"<td>{esc(review.get(k, {}).get('reason', 'chờ người review'))}</td></tr>" for k, r in t_picked.items())
+    all_rows = "".join(
+        f"<tr><td>{esc(t['k'])}</td><td>{esc(t['p'])}</td><td>{esc(t['t'])}</td><td>S{t['s']}</td><td>C{t['c']}</td>"
+        f"<td>{t_scores[t['k']]['final']}</td><td>{t['h']}</td></tr>" for t in tasks)
+    return (f"<h2>5. SWP của task ({len(tasks)} task)</h2><p><small>Cùng ma trận, Scope/Complexity của task không vượt story. "
+            f"SWP task là point ghi trên từng task, <b>không cộng vào tổng</b> (tổng SWP và giờ chỉ cộng ở story). "
+            f"Giờ task = phần chia từ giờ story. {len(t_picked)} task mẫu theo R1–R4, chưa có người review.</small></p>"
+            f"<table><tr><th>Task</th><th>Tiêu đề</th><th>Lý do chọn</th><th>Skill chấm</th><th>Chốt</th><th>Review</th></tr>{rows}</table>"
+            f"<table><tr><th>Task</th><th>Story</th><th>Tiêu đề</th><th>Scope</th><th>Complexity</th><th>SWP</th><th>Giờ</th></tr>{all_rows}</table>")
+
+
+def render(data, leaves, picked, scores, review, extra=""):
     epics = data["epics"]
     by_key = {it["k"]: it for it in leaves}
     matrix_rows = "".join(
@@ -113,7 +148,7 @@ th{{background:#f6f8fa}}.chg td{{background:#fff8c5}}.kpi{{display:flex;gap:16px
 <table><tr><th>Issue</th><th>Tiêu đề</th><th>Lý do chọn</th><th>Skill chấm</th><th>Người chốt</th><th>Lý do chốt</th></tr>{sample_rows}</table>
 <h2>3. Tổng theo epic</h2><table><tr><th>Epic</th><th>Số issue</th><th>SWP skill</th><th>SWP chốt</th><th>Giờ</th></tr>{epic_rows}</table>
 <h2>4. Toàn bộ story</h2><table><tr><th>Issue</th><th>Tiêu đề</th><th>Scope</th><th>Complexity</th><th>SWP skill</th><th>SWP chốt</th><th>Giờ</th></tr>{all_rows}</table>
-</body></html>"""
+{extra}</body></html>"""
 
 
 def main(backlog_path, review_path, report_path):
@@ -128,15 +163,24 @@ def main(backlog_path, review_path, report_path):
     picked = pick_samples(leaves, data["epics"])
     scores = final_scores(leaves, review, data["meta"]["hours_per_swp"])
     check_tasks(data, scores)
+    by_key = {it["k"]: it for it in data["items"]}
+    # Tasks inherit their story's labels (e.g. driver-2024) so R2/R3 select them the same way.
+    tasks = [{**t, "lb": by_key[t["p"]].get("lb", [])} for t in data["items"] if t.get("task")]
+    check_task_scale(tasks, by_key)
+    t_picked, t_scores = pick_samples(tasks, data["epics"]), task_scores(tasks, review)
     out = Path(report_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(data, leaves, picked, scores, review), encoding="utf-8")
-    (Path(backlog_path).parent / "swp-scores.json").write_text(
-        json.dumps({"samples": picked, "scores": scores}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(render(data, leaves, picked, scores, review, task_section(tasks, t_picked, t_scores, review)),
+                   encoding="utf-8")
+    (Path(backlog_path).parent / "swp-scores.json").write_text(json.dumps(
+        {"samples": picked, "scores": scores, "task_samples": t_picked, "task_scores": t_scores},
+        ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(leaves)} leaves, {len(picked)} samples, SWP skill={sum(v['skill'] for v in scores.values())} "
           f"final={sum(v['final'] for v in scores.values())}, hours={sum(v['hours'] for v in scores.values()):g}")
     for k, r in picked.items():
         print(f"  {k} {r} -> skill {scores[k]['skill']} final {scores[k]['final']}")
+    print(f"{len(tasks)} tasks, SWP (not added to totals)={sum(v['final'] for v in t_scores.values())}, "
+          f"{len(t_picked)} task samples (chờ người review): {dict(t_picked)}")
 
 
 if __name__ == "__main__":

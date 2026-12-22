@@ -1,7 +1,8 @@
 """Backlog data model shared by tools/*.py: Epic -> Story (scored, SWP) -> Task (hours only, <= 3 working days).
 
-Rules (Sun* WBS standard): SWP lives on stories (items with Scope/Complexity); a story > 3 SWP is split into
-tasks that carry hours; owner / sprint / status of a task default to its story's values.
+Rules (Sun* WBS standard): reviewed SWP lives on stories; a story > 3 SWP is split into tasks (<= 21h each) whose hours
+add up to the story's hours. Tasks also get a SWP from the same matrix (shown per task, never added to totals).
+Totals (SWP, hours, spent) are summed on stories only. Owner / sprint / status of a task default to its story's values.
 """
 import json
 import re
@@ -13,8 +14,8 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 
 def load_backlog():
     data = json.loads((DATA / "backlog.json").read_text(encoding="utf-8"))
-    scores = json.loads((DATA / "swp-scores.json").read_text(encoding="utf-8"))["scores"]
-    return data, scores
+    sc = json.loads((DATA / "swp-scores.json").read_text(encoding="utf-8"))
+    return data, {**sc["scores"], **sc.get("task_scores", {})}
 
 
 def epic_of(key):
@@ -27,8 +28,8 @@ def parent_of(item):
 
 
 def stories(data):
-    """Scored items (carry SWP): every non-container, non-task item."""
-    return [it for it in data["items"] if "s" in it]
+    """Stories: scored items that are neither containers nor tasks (tasks are scored too but never summed)."""
+    return [it for it in data["items"] if "s" in it and not it.get("task")]
 
 
 def tasks_of(data, key):
@@ -59,17 +60,27 @@ def phase_label(item):
 
 
 def tracker_label(item):
+    """Tracker by layer: a task (sub-issue of a story) is `task`; a story is `feature` unless it is QA / clarification."""
+    if item.get("task"):
+        return "task"
     return "feature" if phase_label(item) == "development" else "task"
 
 
 def estimate_hours(data, scores, key):
-    """Hours on the Project: tasks carry their own, stories without tasks carry SWP x rate, the rest none."""
+    """Hours on the Project: tasks carry their own share; stories carry SWP x rate (= sum of their tasks); else none."""
     item = next(it for it in data["items"] if it["k"] == key)
     if item.get("task"):
         return item["h"]
-    if "s" in item and not tasks_of(data, key):
+    if "s" in item:
         return scores[key]["hours"]
     return None
+
+
+def spent_hours(data, key):
+    """Spent time on the Project: own value, or for a split story the sum of its tasks' spent time."""
+    item = next(it for it in data["items"] if it["k"] == key)
+    spent = [t["spent"] for t in tasks_of(data, key) if t.get("spent") is not None]
+    return sum(spent) if spent else item.get("spent")
 
 
 def sprint_dates(data, sprint_no):

@@ -5,7 +5,7 @@ description: Chấm SWP (story weight point) cho backlog theo ma trận Scope ×
 
 # swp-scoring
 
-Chấm point **bằng quy tắc**, không bằng cảm giác: mỗi issue lá (không phải epic, không phải issue cha) có 2 thang đo,
+Chấm point **bằng quy tắc**, không bằng cảm giác: mỗi story và mỗi task (không chấm epic, issue cha) có 2 thang đo,
 SWP tra từ ma trận. AI/người break task chỉ chọn Scope và Complexity kèm lý do; con người review các issue mẫu rồi chốt.
 
 ## Thang đo
@@ -44,14 +44,18 @@ SWP tra từ ma trận. AI/người break task chỉ chọn Scope và Complexity
 python skills/swp-scoring/score-swp.py data/backlog.json data/swp-review.json swp-report/swp-report.html
 ```
 
-- Đầu vào: `backlog.json` (trường `s`, `c` của từng issue lá), `swp-review.json` (người review chốt: `{"KEY": {"final": 5, "reason": "..."}}`, có thể chưa có).
-- Đầu ra: báo cáo HTML (ma trận, phân bố theo epic, bảng mẫu R1–R4 có cột "Skill chấm" và "Người chốt") và `data/swp-scores.json` (SWP chốt cuối cùng cho mọi issue lá — đây là số ghi lên Project).
+- Đầu vào: `backlog.json` (trường `s`, `c` của từng story và task), `swp-review.json` (người review chốt: `{"KEY": {"final": 5, "reason": "..."}}`, có thể chưa có).
+- Đầu ra: báo cáo HTML (ma trận, phân bố theo epic, bảng mẫu R1–R4 có cột "Skill chấm" và "Người chốt", mục 5 SWP task) và `data/swp-scores.json` (`scores` = SWP chốt + giờ của story, `task_scores` = SWP + giờ của task — đây là số ghi lên Project).
 - SWP chốt = giá trị trong `swp-review.json` nếu có, ngược lại = SWP skill chấm.
 
 ## Kiểm độ hạt task (chuẩn WBS Sun*: 1 task = 1 người, 1–3 ngày công)
 
 SWP chấm ở tầng **story** (issue có Scope/Complexity). Story > 3 SWP phải có task con (`"task": true`, chỉ mang giờ `h`):
 mỗi task ≤ 21h (3 ngày × 7h) và tổng giờ task = giờ story. Vi phạm → script dừng, không xuất báo cáo.
+
+Task cũng chấm bằng cùng ma trận (`s`, `c`; không vượt Scope/Complexity của story — script kiểm) và cũng chọn mẫu theo R1–R4
+(task thừa hưởng nhãn của story). Mẫu task chưa có trong `swp-review.json` hiện "chờ người review".
+**Quy tắc cộng tổng:** SWP và giờ chỉ cộng ở story; SWP task là point của từng task, không cộng thêm (tránh đếm trùng).
 
 ## Quy đổi giờ
 

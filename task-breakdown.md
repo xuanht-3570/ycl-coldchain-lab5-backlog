@@ -11,14 +11,14 @@ Theo chuẩn WBS Sun\* (Epic → Story → Task). Trên GitHub: **epic → issue
 |---|---|---|---|
 | Epic | 1 mảng chức năng (nền tảng, MF-00..05; MF-05 = giờ lái) — **không chia theo phase** | — | Status, Priority |
 | Issue cha (container) | Gom các story của 1 chức năng detail design lớn (vd API-05 kiểm nhập) | — | Status tổng hợp từ con |
-| Story | 1 việc tạo ra kết quả kiểm được, có tiêu chí xong | **≤ 8 SWP**, gọn trong 1 sprint | **Story Point** (SWP đã review) |
-| Task | Việc 1 người làm | **1–3 ngày công = ≤ 21h**, 1 người phụ trách | **Estimate (h)**, Spent time (h) |
+| Story | 1 việc tạo ra kết quả kiểm được, có tiêu chí xong | **≤ 8 SWP**, gọn trong 1 sprint | **Story Point** (SWP đã review), **Estimate (h)** = SWP × 7 = tổng giờ task, Spent time (h) |
+| Task | Việc 1 người làm | **1–3 ngày công = ≤ 21h**, 1 người phụ trách | **Story Point** (SWP skill chấm, cùng ma trận), **Estimate (h)**, Spent time (h) |
 
 **Chia tới đâu thì dừng**
 - Story cắt theo spec LAB-4: 1 API, 1 màn hình, hoặc cặp API + màn hình nếu nhỏ; quy tắc nghiệp vụ có test biên riêng thì là story riêng. Skill chấm ra 13 SWP → bắt buộc tách story.
 - Story **≤ 3 SWP** (≤ 21h) đã đúng cỡ task → giữ 1 issue, ghi cả Story Point và Estimate.
 - Story **> 3 SWP** → tách task con theo bước kỹ thuật (vd: logic chính / xử lý lỗi / test ca biên; API / màn hình). Tổng giờ task = SWP × 7h; skill `swp-scoring` dừng nếu có task > 21h hoặc tổng không khớp.
-- Point chấm và review ở tầng story, nên tách task không làm đổi kết quả review; giờ chỉ ghi ở tầng thấp nhất → cộng trên Project không đếm trùng.
+- Point chấm và review ở tầng story, nên tách task không làm đổi kết quả review. Task cũng có SWP (cùng ma trận) để mọi issue có point, nhưng **tổng SWP và tổng giờ chỉ cộng ở story** (quy tắc ở `estimate.md` mục 2) — cộng trên Project thì bỏ task, nếu không sẽ đếm trùng.
 
 **Khi nào dùng issue cha:** 1 chức năng detail design có ≥ 3 story khác nhau về quy tắc hoặc người làm. Có 5 issue cha: E2-04 kiểm nhập, E4-04 phân bổ, E6-06 tạo tuyến, E6-07 engine giờ lái, E6-09 công bố tuyến.
 
@@ -30,10 +30,10 @@ Theo chuẩn WBS Sun\* (Epic → Story → Task). Trên GitHub: **epic → issue
 5. Đã ghi **Spent time** cho story/task.
 6. Issue làm rõ (`clarification`): xong khi có câu trả lời bằng văn bản và đã cập nhật PREMISE / issue liên quan.
 
-**Field và nhãn trên Project** (theo checklist GitHub Project của Sun\* KPI Insight, mục A1–A10)
-- Field: `Status` (Todo · In Progress · In Review · Blocked · Done), `Sprint` (Iteration), `Story Point (SWP đã review)`, `Estimate (h)`, `Spent time (h)`, `Priority` (P0/P1 — lấy từ độ ưu tiên FT ở LAB-1), `Start date` / `Due date` (theo sprint), `Phụ trách (giả định)`.
+**Field và nhãn trên Project** — đối chiếu thủ công theo checklist GitHub Project A1–A10 của KPI Insight (A1–A8 cấu hình Project, A9–A10 nhãn); Project không nối KPI Insight nên chưa chấm tự động
+- Field: `Status` (Todo · In Progress · In Review · Blocked · Done · Cancelled · Closed — 2 option đóng cuối thêm ngày 22/12 để việc huỷ không bị tính là issue mở), `Sprint` (Iteration), `Story Point (SWP đã review)`, `Estimate (h)`, `Spent time (h)`, `Priority` (P0/P1 — lấy từ độ ưu tiên FT ở LAB-1), `Start date` / `Due date` (theo sprint), `Phụ trách (giả định)`.
 - Assignee GitHub = tài khoản học viên (tài khoản thật duy nhất); người phụ trách giả định nằm ở field riêng.
-- Nhãn: 1 nhãn phase (`requirements` · `development` · `testing`) + 1 nhãn tracker (`feature` · `task`) cho mọi issue; thêm `epic`, `driver-2024` (ràng buộc đặc thù), `clarification`.
+- Nhãn: 1 nhãn phase (`requirements` · `development` · `testing`) + 1 nhãn tracker theo tầng cho mọi issue: story = `feature` (story làm rõ / kiểm thử = `task`), task con = `task`; thêm `epic`, `driver-2024` (ràng buộc đặc thù), `clarification`.
 - Việc kiểm thử nằm trong epic chức năng của nó (nhãn `testing`), không gom thành epic "kiểm thử".
 
 ## 2. Spec → issue

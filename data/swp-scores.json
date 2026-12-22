@@ -411,5 +411,301 @@
    "final": 3,
    "hours": 21
   }
+ },
+ "task_samples": {
+  "E6-06b-T1": [
+   "R2"
+  ],
+  "E6-07h-T1": [
+   "R2"
+  ],
+  "E6-07h-T2": [
+   "R2"
+  ],
+  "E6-11-T2": [
+   "R2"
+  ],
+  "E0-06-T1": [
+   "R4"
+  ],
+  "E2-04a-T1": [
+   "R4"
+  ],
+  "E3-04-T1": [
+   "R4"
+  ],
+  "E4-04a-T1": [
+   "R4"
+  ],
+  "E5-04-T1": [
+   "R4"
+  ]
+ },
+ "task_scores": {
+  "E0-04-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E0-04-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E0-06-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E0-06-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E2-04a-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E2-04a-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E3-04-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E3-04-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E4-03-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E4-03-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E4-04a-T1": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E4-04a-T2": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E4-04a-T3": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E4-05-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E4-05-T2": {
+   "skill": 1,
+   "final": 1,
+   "hours": 14
+  },
+  "E4-07-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E4-07-T2": {
+   "skill": 1,
+   "final": 1,
+   "hours": 14
+  },
+  "E5-02-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E5-02-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E5-03-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E5-03-T2": {
+   "skill": 1,
+   "final": 1,
+   "hours": 14
+  },
+  "E5-04-T1": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E5-04-T2": {
+   "skill": 1,
+   "final": 1,
+   "hours": 14
+  },
+  "E6-06a-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-06a-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-06b-T1": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E6-06b-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-06b-T3": {
+   "skill": 1,
+   "final": 1,
+   "hours": 14
+  },
+  "E6-06c-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E6-06c-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E6-07c-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07c-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E6-07d-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07d-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07d-T3": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-07e-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07e-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-07e-T3": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-07f-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E6-07f-T2": {
+   "skill": 2,
+   "final": 2,
+   "hours": 14
+  },
+  "E6-07h-T1": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E6-07h-T2": {
+   "skill": 5,
+   "final": 5,
+   "hours": 21
+  },
+  "E6-07h-T3": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-08-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E6-08-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-09a-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-09a-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E6-11-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E6-11-T2": {
+   "skill": 5,
+   "final": 5,
+   "hours": 14
+  },
+  "E5-07-T1": {
+   "skill": 3,
+   "final": 3,
+   "hours": 21
+  },
+  "E5-07-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  },
+  "E4-09-T1": {
+   "skill": 2,
+   "final": 2,
+   "hours": 21
+  },
+  "E4-09-T2": {
+   "skill": 3,
+   "final": 3,
+   "hours": 14
+  }
  }
 }

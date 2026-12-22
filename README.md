@@ -6,8 +6,8 @@
 
 - **Nguồn:** break từ spec LAB-4 bản ngày 2026-12-21 (phát hành 2026-11-30, bổ sung MF-05 lập tuyến & giờ lái 2024 ngày 2026-12-21). Spec gồm 16 màn hình, 26 API, 24 FT, DB Design 42 bảng, Detail Design 6 luồng MF-00..05.
 - **PREMISE.md có thay đổi:** chuyển bảng `vehicle`/`driver` sang migration master (P-02), 5 giả định (P-A2..P-A5 = giả định LAB-4 mà estimate dựa vào), 4 hướng chốt.
-- **Backlog:** 7 epic · 5 issue cha · 71 story (có SWP) · 53 task con (≤ 21h) = 136 issue · **244 SWP ≈ 1.708 giờ**. Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
-- **Theo chuẩn Sun\*:** Epic → Story (SWP) → Task (≤ 21h, 1 assignee); field Project theo checklist A1–A8; nhãn phase + tracker — chi tiết ở [`task-breakdown.md`](task-breakdown.md) mục 1.
+- **Backlog:** 7 epic · 5 issue cha · 71 story · 53 task con (≤ 21h) = 136 issue · **244 SWP ≈ 1.708 giờ** (cộng ở story; SWP của task không cộng thêm). Mọi story và task đều có Story Point + Estimate (h). Epic riêng cho ràng buộc giờ lái xe tải 2024 (E6, 89 SWP).
+- **Theo chuẩn Sun\*:** Epic → Story (SWP đã review) → Task (≤ 21h, 1 assignee); field và nhãn Project đối chiếu thủ công theo checklist GitHub Project A1–A10 của KPI Insight (A1–A8 cấu hình Project, A9–A10 nhãn); Project không nối KPI Insight nên chưa chấm tự động — chi tiết ở [`task-breakdown.md`](task-breakdown.md) mục 1.
 - **Sprint giả lập đã chạy:** `Sprint 1` (07/12 – 18/12/2026), gồm E0–E2 và 3 issue làm rõ của E6 (#60, #61, #62). Lịch và trạng thái là giả lập, dựng ngày 21/12 trên spec bản trên. Xong 30/43 SWP, báo cáo ở [`progress-report.md`](progress-report.md). Sprint 2–10 đã xếp lịch, trạng thái Todo.
 
 ## Link
