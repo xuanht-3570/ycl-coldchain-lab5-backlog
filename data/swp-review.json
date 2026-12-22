@@ -14,7 +14,7 @@
   "E0-04": {"final": 5, "reason": "Giữ: trigger chặn UPDATE/DELETE + correlation ID là nền cho mọi luồng"},
   "E1-01": {"final": 2, "reason": "Hạ 3→2: dùng sẵn Supabase Auth, chỉ thêm kiểm status ≠ active (AS-L4-10)"},
   "E2-04a": {"final": 5, "reason": "Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng"},
-  "E3-04": {"final": 5, "reason": "Giữ: state machine 6 trạng thái + chặn cách ly lot đã phân bổ"},
+  "E3-04": {"final": 5, "reason": "Giữ: state machine 4 trạng thái (4 cặp chuyển) + cách ly lot đã phân bổ kèm cảnh báo"},
   "E5-02": {"final": 5, "reason": "Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38)"},
   "E5-07": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"}
 }

@@ -12,7 +12,7 @@ Lần review đầu skill chọn 18 mẫu; người review sửa 2, giữ 16. Sa
 <!-- AUTO:samples -->
 | Issue | Lý do skill chọn | Skill chấm (Scope × Complexity → SWP) | Bạn chốt | Lý do |
 |---|---|---|---|---|
-| [#43](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/43) Hàm Postgres phân bổ nguyên tử, khóa dòng tồn | R1 | S3 × C4 → 8 | 8 | Giữ: khóa dòng + rollback, phải test 2 phiên song song; ADR-004 đã chốt cách làm nên không lên 13 |
+| [#43](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/43) Hàm Postgres giữ tồn nguyên tử khi xác nhận (API-13), khóa dòng tồn | R1 | S3 × C4 → 8 | 8 | Giữ: khóa dòng + rollback, phải test 2 phiên song song; ADR-004 đã chốt cách làm nên không lên 13 |
 | [#64](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/64) API tạo/sửa tuyến nháp: gán đơn, kiểm vùng nhiệt xe, cửa sổ giao, giờ rời kho | R2 | S3 × C3 → 5 | 5 | Giữ: kiểm vùng nhiệt xe, cửa sổ giao, 1 tài xế 1 tuyến/ngày — 3 quy tắc trên 3 bảng |
 | [#65](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/65) Adapter bản đồ IF-MAP-01: timeout, cache, chặn công bố khi ước lượng quá 24h | R1, R2 | S3 × C4 → 8 | 8 | Giữ: chưa chốt nhà cung cấp (E6-04), phải làm timeout + cache + cờ 24h; rủi ro ghi ở progress-report |
 | [#66](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/66) SC-031 màn hình lập tuyến: timeline lái/chờ/giao/nghỉ, đơn chưa gán | R2 | S3 × C3 → 5 | 5 | Giữ: timeline chỉ hiển thị, người lập kế hoạch gán bằng form (PREMISE P-D1), không kéo thả |
@@ -27,7 +27,7 @@ Lần review đầu skill chọn 18 mẫu; người review sửa 2, giữ 16. Sa
 | [#12](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/12) Sự kiện nghiệp vụ bất biến: bảng append-only, chặn UPDATE/DELETE, correlation ID | R4 | S3 × C3 → 5 | 5 | Giữ: trigger chặn UPDATE/DELETE + correlation ID là nền cho mọi luồng |
 | [#18](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/18) SC-001 đăng nhập email/mật khẩu, chặn user không active | R4 | S3 × C2 → 3 | 2 | Hạ 3→2: dùng sẵn Supabase Auth, chỉ thêm kiểm status ≠ active (AS-L4-10) |
 | [#26](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/26) API-05 nhận kết quả kiểm từng dòng, idempotent, cập nhật trạng thái hẹn | R4 | S3 × C3 → 5 | 5 | Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng |
-| [#37](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/37) API-08 chuyển trạng thái lot (state machine, lý do, chặn cách ly lot đã phân bổ) | R4 | S3 × C3 → 5 | 5 | Giữ: state machine 6 trạng thái + chặn cách ly lot đã phân bổ |
+| [#37](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/37) API-08 chuyển trạng thái lot (state machine, lý do, cách ly cả lot đã phân bổ) | R4 | S3 × C3 → 5 | 5 | Giữ: state machine 4 trạng thái (4 cặp chuyển) + cách ly lot đã phân bổ kèm cảnh báo |
 | [#53](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/53) API-16 + SC-029 kiểm pick/xếp xe từng dòng (lot, SL, vùng nhiệt lot và xe) | R4 | S3 × C3 → 5 | 5 | Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38) |
 <!-- /AUTO:samples -->
 
