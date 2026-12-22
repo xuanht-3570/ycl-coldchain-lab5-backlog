@@ -186,4 +186,5 @@ def main(backlog_path, review_path, report_path):
 if __name__ == "__main__":
     if len(sys.argv) != 4:
         sys.exit(__doc__)
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows console (cp1252) cannot print Vietnamese text
     main(*sys.argv[1:])
