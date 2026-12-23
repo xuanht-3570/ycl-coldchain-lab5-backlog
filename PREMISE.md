@@ -1,6 +1,6 @@
 # PREMISE — Backlog LAB-5 khác bản LAB-4 ở đâu
 
-Gốc: bản spec LAB-4 (phát hành 2026-11-30; bổ sung MF-05 lập tuyến & giờ lái ngày 2026-12-21) (16 màn hình, 26 API, 24 FT, Detail Design 6 luồng MF-00..05, DB Design 42 bảng, giả định `AS-L4-xx`). Lập tuyến & giới hạn giờ lái 2024 (SC-031..033, API-20..26, FT-037..041, ADR-006) nằm sẵn trong spec LAB-4; backlog chỉ break ra issue.
+Gốc: bản spec LAB-4 (phát hành 2026-11-30; bổ sung MF-05 lập tuyến & giờ lái ngày 2026-12-21; sửa 3 chỗ mâu thuẫn ngày 2026-12-22, xem task-breakdown mục 4) (16 màn hình, 26 API, 24 FT, Detail Design 6 luồng MF-00..05, DB Design 42 bảng, giả định `AS-L4-xx`). Lập tuyến & giới hạn giờ lái 2024 (SC-031..033, API-20..26, FT-037..041, ADR-006) nằm sẵn trong spec LAB-4; backlog chỉ break ra issue.
 Phần không nhắc ở đây giữ nguyên LAB-4. Mã dòng trong file này (`P-xx`, `P-Ax`, `P-Dx`) được các file khác và issue trỏ tới.
 
 ## 1. Spec thêm / bỏ / sửa so với LAB-4

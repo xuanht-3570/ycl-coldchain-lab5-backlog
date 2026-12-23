@@ -1,6 +1,6 @@
 # Task breakdown — YCL ColdChain (LAB-5)
 
-Nguồn: bản spec LAB-4 (phát hành 2026-11-30; bổ sung MF-05 lập tuyến & giờ lái ngày 2026-12-21) + [`PREMISE.md`](PREMISE.md). Dữ liệu gốc: [`data/backlog.json`](data/backlog.json); các bảng dưới đây sinh từ file đó.
+Nguồn: bản spec LAB-4 (phát hành 2026-11-30; bổ sung MF-05 lập tuyến & giờ lái ngày 2026-12-21; sửa 3 chỗ mâu thuẫn ngày 2026-12-22, mục 4) + [`PREMISE.md`](PREMISE.md). Dữ liệu gốc: [`data/backlog.json`](data/backlog.json); các bảng dưới đây sinh từ file đó.
 Mã `E6-07d` = tiền tố tiêu đề issue (`[E6-07d] …`) — tìm trên Project bằng mã này.
 
 ## 1. Nguyên tắc chia task
