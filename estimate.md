@@ -33,20 +33,20 @@ Lần review đầu skill chọn 18 mẫu; người review sửa 2, giữ 16. Sa
 
 Các issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma trận. Ngoài mẫu, các story còn lại lấy SWP của skill.
 
-**SWP của task (thêm ngày 22/12/2026).** Đề yêu cầu mọi issue có point, nên 53 task cũng được chấm bằng đúng ma trận trên (AI chọn Scope/Complexity; Scope/Complexity của task không được vượt story, script kiểm). Skill áp lại R1–R4 trên task và chọn 9 mẫu dưới đây. **Các mẫu này chưa có người review**; trên Project, field `Story Point (SWP đã review)` của task đang mang SWP skill chấm.
+**SWP của task (thêm ngày 22/12/2026).** Đề yêu cầu mọi issue có point, nên 53 task cũng được chấm bằng đúng ma trận trên (AI chọn Scope/Complexity; Scope/Complexity của task không được vượt story, script kiểm). Skill áp lại R1–R4 trên task và chọn 9 mẫu dưới đây. Người học review ngày 23/12/2026: giữ 6, hạ 3 task từ 5 xuống 3 SWP (giờ không đổi); field `Story Point (SWP đã review)` trên Project mang SWP đã chốt.
 
 <!-- AUTO:task-samples -->
 | Task | Lý do skill chọn | Skill chấm (Scope × Complexity → SWP) | Bạn chốt | Lý do |
 |---|---|---|---|---|
-| [#110](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/110) Client bản đồ + timeout (story E6-06b) | R2 | S2 × C4 → 5 | — | chờ người review |
-| [#125](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/125) Fixture ca biên: ràng buộc ngày, nghỉ giữa ca (story E6-07h) | R2 | S2 × C4 → 5 | — | chờ người review |
-| [#126](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/126) Fixture ca biên: lái liên tục, trung bình (story E6-07h) | R2 | S2 × C4 → 5 | — | chờ người review |
-| [#133](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/133) Kịch bản chèn nghỉ + sự kiện bất khả kháng (story E6-11) | R2 | S3 × C3 → 5 | — | chờ người review |
-| [#87](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/87) Policy RLS bảng master/giao dịch theo ma trận vai trò (story E0-06) | R4 | S3 × C2 → 3 | — | chờ người review |
-| [#89](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/89) Ghi kết quả kiểm từng dòng, idempotent (story E2-04a) | R4 | S2 × C3 → 3 | — | chờ người review |
-| [#91](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/91) State machine trạng thái lot + lý do, 409 khi sai luồng (story E3-04) | R4 | S2 × C3 → 3 | — | chờ người review |
-| [#95](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/95) Hàm Postgres phân bổ + khóa dòng tồn (story E4-04a) | R4 | S2 × C4 → 5 | — | chờ người review |
-| [#106](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/106) Trừ tồn + ghi sự kiện trong 1 transaction (story E5-04) | R4 | S3 × C3 → 5 | — | chờ người review |
+| [#110](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/110) Client bản đồ + timeout (story E6-06b) | R2 | S2 × C4 → 5 | 5 | Giữ: nhà cung cấp bản đồ chưa chốt (#61), phải viết interface + client cho API chưa biết; hạ còn 3 nếu #61 trả lời API đơn giản |
+| [#125](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/125) Fixture ca biên: ràng buộc ngày, nghỉ giữa ca (story E6-07h) | R2 | S2 × C4 → 5 | 3 | Hạ 5→3 (S2×C3): 2 quy tắc so ngưỡng đơn, code của chúng (E6-07b, E6-07c) chỉ C3; test không khó hơn code nó kiểm |
+| [#126](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/126) Fixture ca biên: lái liên tục, trung bình (story E6-07h) | R2 | S2 × C4 → 5 | 3 | Hạ 5→3 (S1×C4): C4 đúng vì có cửa sổ trượt, nhưng chỉ là dữ liệu test + assert; cùng ô với E6-07d-T3, E6-07e-T3 |
+| [#133](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/133) Kịch bản chèn nghỉ + sự kiện bất khả kháng (story E6-11) | R2 | S3 × C3 → 5 | 3 | Hạ 5→3 (S3×C2): E2E chỉ thao tác và so kết quả, cùng dạng T1 (3 SWP); 5 SWP thì bằng cả story |
+| [#87](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/87) Policy RLS bảng master/giao dịch theo ma trận vai trò (story E0-06) | R4 | S3 × C2 → 3 | 3 | Giữ: policy lặp theo mẫu, ít nhánh; thực tế 24h ≈ 3,4 SWP xác nhận điểm |
+| [#89](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/89) Ghi kết quả kiểm từng dòng, idempotent (story E2-04a) | R4 | S2 × C3 → 3 | 3 | Giữ: ~17 trường, 1 khóa idempotent, 2×409, 2×422; song song cùng key xử lý bằng UQ là mẫu quen |
+| [#91](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/91) State machine trạng thái lot + lý do, 409 khi sai luồng (story E3-04) | R4 | S2 × C3 → 3 | 3 | Giữ: 1 API, state machine 4 trạng thái + transaction 4 bảng = C3 |
+| [#95](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/95) Hàm Postgres phân bổ + khóa dòng tồn (story E4-04a) | R4 | S2 × C4 → 5 | 5 | Giữ: khóa dòng theo thứ tự lot_id, kiểm lại tồn sau khóa — lõi đồng thời khó nhất của story |
+| [#106](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/106) Trừ tồn + ghi sự kiện trong 1 transaction (story E5-04) | R4 | S3 × C3 → 5 | 5 | Giữ: ghi 6 bảng trong 1 transaction; khóa có thứ tự nhưng không có ca tranh chấp riêng nên chưa tới C4 |
 <!-- /AUTO:task-samples -->
 
 ## 2. Cách quy ra giờ
@@ -57,7 +57,7 @@ Các issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma 
 - **Áp dụng nhất quán:** hệ số khai ở 1 chỗ (`data/backlog.json › meta.hours_per_swp`); script skill tính giờ cho mọi story; script đẩy lên Project ghi field `Estimate (h)` từ kết quả đó. Issue làm rõ (BrSE) cũng theo quy tắc này (1 SWP = 7h: soạn câu hỏi, theo dõi, cập nhật spec).
 - **Chia xuống task:** story > 3 SWP chia task ≤ 21h (3 ngày công, chuẩn WBS Sun\*), tổng giờ task = giờ story (skill kiểm). Giờ task là phần chia của giờ story theo bước kỹ thuật, không tính lại từ SWP task.
 - **Story và task đều có point + giờ trên Project:** task mang SWP (ma trận) + giờ của nó; story mang SWP đã review + giờ = SWP × 7 = tổng giờ task (Spent time của story = tổng Spent time task).
-- **Quy tắc cộng tổng (một quy tắc, dùng ở mọi bảng):** SWP, giờ ước lượng và giờ thực tế **chỉ cộng ở tầng story**. SWP task chỉ là point của từng task, không cộng vào tổng: ma trận không cộng dồn được (24 story có task = 135 SWP, nhưng 53 task cộng lại = 150 SWP). Cộng trên Project thì bỏ các task (mã `-T1`, `-T2`… trong tiêu đề), nếu không sẽ đếm trùng.
+- **Quy tắc cộng tổng (một quy tắc, dùng ở mọi bảng):** SWP, giờ ước lượng và giờ thực tế **chỉ cộng ở tầng story**. SWP task chỉ là point của từng task, không cộng vào tổng: ma trận không cộng dồn được (24 story có task = 135 SWP, nhưng 53 task cộng lại = 144 SWP). Cộng trên Project thì bỏ các task (mã `-T1`, `-T2`… trong tiêu đề), nếu không sẽ đếm trùng.
 - **Lệch với Sun Estimate:** Sun Estimate chấm và tính velocity ở issue lá (Task/Bug); lab này chấm và review ở story. Nếu đo trên KPI Insight thì phải dùng SWP task (sau khi người review chốt) hoặc chia SWP story xuống task theo tỷ lệ giờ.
 - **Giờ chưa tính:** hệ số **Buffer 0,3** và **Management 0,2** của template Sun\* (sheet Appendix), PM, họp, BrSE dịch spec, hạ tầng, test hệ thống cả dự án — LAB-1 tính ở sheet riêng (07_Spec・PM・Non-dev, 03_Infrastructure, 06_QA). Muốn ra giá gửi khách thì phải cộng các phần này.
 
@@ -72,8 +72,8 @@ Các issue giữ nguyên vì lý do chốt ở cột cuối khớp đúng ô ma 
 | [#4](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/4) MF-02 Tồn kho & trạng thái lot | 5 | 2 | 12 | 84 | 5 | — |
 | [#5](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/5) MF-03 Đơn hàng & phân bổ | 13 | 11 | 46 | 322 | 31 | E4-04a SWP 8 (đồng thời); E4-09 test hiệu năng |
 | [#6](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/6) MF-04 Xuất hàng & lịch sử giao | 7 | 8 | 28 | 196 | 21 | Phụ thuộc bảng vehicle (E0-02); E5-07 E2E xuyên luồng MF-01 → MF-04 |
-| [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) Lập tuyến & giới hạn giờ lái xe tải 2024 | 21 | 26 | 89 | 623 | 78 | Ràng buộc giờ lái 2024; đường găng tới Sprint 10 |
-| **Tổng** | 71 | 53 | 244 | 1.708 | 150 | Cộng ở story; không tính epic, issue cha, SWP task |
+| [#7](https://github.com/xuanht-3570/ycl-coldchain-lab5-backlog/issues/7) Lập tuyến & giới hạn giờ lái xe tải 2024 | 21 | 26 | 89 | 623 | 72 | Ràng buộc giờ lái 2024; đường găng tới Sprint 10 |
+| **Tổng** | 71 | 53 | 244 | 1.708 | 144 | Cộng ở story; không tính epic, issue cha, SWP task |
 <!-- /AUTO:epic-totals -->
 
 Kế hoạch sprint (capacity theo PREMISE P-A1, có xét phụ thuộc trong [`data/dependencies.json`](data/dependencies.json)):

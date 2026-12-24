@@ -644,12 +644,12 @@
   },
   "E6-07h-T1": {
    "skill": 5,
-   "final": 5,
+   "final": 3,
    "hours": 21
   },
   "E6-07h-T2": {
    "skill": 5,
-   "final": 5,
+   "final": 3,
    "hours": 21
   },
   "E6-07h-T3": {
@@ -684,7 +684,7 @@
   },
   "E6-11-T2": {
    "skill": 5,
-   "final": 5,
+   "final": 3,
    "hours": 14
   },
   "E5-07-T1": {

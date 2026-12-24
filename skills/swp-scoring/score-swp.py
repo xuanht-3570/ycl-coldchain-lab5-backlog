@@ -100,7 +100,7 @@ def task_section(tasks, t_picked, t_scores, review):
         f"<td>{t_scores[t['k']]['final']}</td><td>{t['h']}</td></tr>" for t in tasks)
     return (f"<h2>5. SWP của task ({len(tasks)} task)</h2><p><small>Cùng ma trận, Scope/Complexity của task không vượt story. "
             f"SWP task là point ghi trên từng task, <b>không cộng vào tổng</b> (tổng SWP và giờ chỉ cộng ở story). "
-            f"Giờ task = phần chia từ giờ story. {len(t_picked)} task mẫu theo R1–R4, chưa có người review.</small></p>"
+            f"Giờ task = phần chia từ giờ story. {len(t_picked)} task mẫu theo R1–R4, {sum(k in review for k in t_picked)} mẫu đã review.</small></p>"
             f"<table><tr><th>Task</th><th>Tiêu đề</th><th>Lý do chọn</th><th>Skill chấm</th><th>Chốt</th><th>Review</th></tr>{rows}</table>"
             f"<table><tr><th>Task</th><th>Story</th><th>Tiêu đề</th><th>Scope</th><th>Complexity</th><th>SWP</th><th>Giờ</th></tr>{all_rows}</table>")
 
@@ -180,7 +180,7 @@ def main(backlog_path, review_path, report_path):
     for k, r in picked.items():
         print(f"  {k} {r} -> skill {scores[k]['skill']} final {scores[k]['final']}")
     print(f"{len(tasks)} tasks, SWP (not added to totals)={sum(v['final'] for v in t_scores.values())}, "
-          f"{len(t_picked)} task samples (chờ người review): {dict(t_picked)}")
+          f"{len(t_picked)} task samples ({sum(k in review for k in t_picked)} reviewed): {dict(t_picked)}")
 
 
 if __name__ == "__main__":

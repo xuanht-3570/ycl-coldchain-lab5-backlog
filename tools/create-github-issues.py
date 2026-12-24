@@ -48,7 +48,7 @@ def item_body(it, data, scores, owners):
     if it.get("task"):
         sc = scores[it["k"]]
         return (f"Task của story **{it['p']}** (Sun*: 1 task = 1 người, ≤ 3 ngày công).\n\n"
-                f"| Scope | Complexity | SWP (skill, không cộng vào tổng) | Estimate (h) | Phụ trách (giả định) |\n"
+                f"| Scope | Complexity | SWP (đã chốt, không cộng vào tổng) | Estimate (h) | Phụ trách (giả định) |\n"
                 f"|---|---|---|---|---|\n| S{it['s']} | C{it['c']} | {sc['final']} | {it['h']} | {who} |")
     sc, tasks = scores[it["k"]], tasks_of(data, it["k"])
     split = (f"\n\nStory > 3 SWP → chia {len(tasks)} task (sub-issue); Estimate (h) của story = tổng giờ task." if tasks else "")

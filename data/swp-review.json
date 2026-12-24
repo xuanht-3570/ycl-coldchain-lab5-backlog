@@ -16,5 +16,14 @@
   "E2-04a": {"final": 5, "reason": "Giữ: idempotent + chuyển trạng thái hẹn theo từng dòng"},
   "E3-04": {"final": 5, "reason": "Giữ: state machine 4 trạng thái (4 cặp chuyển) + cách ly lot đã phân bổ kèm cảnh báo"},
   "E5-02": {"final": 5, "reason": "Giữ: thêm kiểm vùng nhiệt xe mà prototype chưa có (AS-L4-38)"},
-  "E5-07": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"}
+  "E5-07": {"final": 5, "reason": "Giữ: 1 kịch bản dài xuyên 4 luồng, dữ liệu fixture dùng lại từ các E2E"},
+  "E6-06b-T1": {"final": 5, "reason": "Giữ: nhà cung cấp bản đồ chưa chốt (#61), phải viết interface + client cho API chưa biết; hạ còn 3 nếu #61 trả lời API đơn giản"},
+  "E6-07h-T1": {"final": 3, "reason": "Hạ 5→3 (S2×C3): 2 quy tắc so ngưỡng đơn, code của chúng (E6-07b, E6-07c) chỉ C3; test không khó hơn code nó kiểm"},
+  "E6-07h-T2": {"final": 3, "reason": "Hạ 5→3 (S1×C4): C4 đúng vì có cửa sổ trượt, nhưng chỉ là dữ liệu test + assert; cùng ô với E6-07d-T3, E6-07e-T3"},
+  "E6-11-T2": {"final": 3, "reason": "Hạ 5→3 (S3×C2): E2E chỉ thao tác và so kết quả, cùng dạng T1 (3 SWP); 5 SWP thì bằng cả story"},
+  "E0-06-T1": {"final": 3, "reason": "Giữ: policy lặp theo mẫu, ít nhánh; thực tế 24h ≈ 3,4 SWP xác nhận điểm"},
+  "E2-04a-T1": {"final": 3, "reason": "Giữ: ~17 trường, 1 khóa idempotent, 2×409, 2×422; song song cùng key xử lý bằng UQ là mẫu quen"},
+  "E3-04-T1": {"final": 3, "reason": "Giữ: 1 API, state machine 4 trạng thái + transaction 4 bảng = C3"},
+  "E4-04a-T1": {"final": 5, "reason": "Giữ: khóa dòng theo thứ tự lot_id, kiểm lại tồn sau khóa — lõi đồng thời khó nhất của story"},
+  "E5-04-T1": {"final": 5, "reason": "Giữ: ghi 6 bảng trong 1 transaction; khóa có thứ tự nhưng không có ca tranh chấp riêng nên chưa tới C4"}
 }
